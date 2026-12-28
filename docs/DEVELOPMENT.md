@@ -81,7 +81,7 @@ The [photo packer](../src/site/packer.ts) accepts JPEG, PNG and WebP up to 12 Mi
 | `npm run component` | Rebuild `public/lib/doodleshift.js` and `desk.html`, copy `shift.mjs` and refresh [notices](../public/NOTICES.txt). Maintain the adjacent declaration file by hand. |
 | `npm run build` | Type-check, refresh generated files and build the static site in `dist/`. |
 | `npm run preview` | Serve an existing build on [127.0.0.1:4272](http://127.0.0.1:4272/). |
-| `npm run portable` | Rebuild the site, produce `release/DoodleShift.html` and zip the static site as `release/DoodleShift-site.zip`. |
+| `npm run portable` | Create `release/DoodleShift.zip`, the single-document download for GitHub Releases. Rebuild the site, produce `release/DoodleShift.html` and zip the static site as `release/DoodleShift-site.zip`. |
 | `npm run check:portable` | Exercise the existing single-file studio offline in Chrome. Append `-- --webkit` to include WebKit. |
 | `npm test` | Run Node tests, including the terminal wrapper. |
 | `npm run test:browser` or `npm run test:webkit` | Build and run the browser suite with one worker on port 4273. Run these commands separately. |

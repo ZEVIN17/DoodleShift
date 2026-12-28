@@ -133,6 +133,14 @@ if (repo) {
 }
 await mkdir('release', { recursive: true })
 await writeFile('release/DoodleShift.html', html)
+// The release download is self-contained. Its media does not depend on the source tree.
+if (filenames.length !== 2 || !['trailer', 'trailer-zh'].every(name => filenames.includes(name))) {
+  throw Error('The public download includes only the English and Chinese main films.')
+}
+await writeFile(
+  'release/DoodleShift.zip',
+  zipSync({ 'DoodleShift.html': new TextEncoder().encode(html) }, { level: 6 })
+)
 const files = {}
 async function walk(dir = '') {
   for (const item of await readdir(join('dist', dir), { withFileTypes: true })) {
@@ -143,4 +151,4 @@ async function walk(dir = '') {
 }
 await walk()
 await writeFile('release/DoodleShift-site.zip', zipSync(files, { level: 1 }))
-console.log('Built release/DoodleShift.html and release/DoodleShift-site.zip')
+console.log('Built the offline release DoodleShift.zip, DoodleShift.html and DoodleShift-site.zip')

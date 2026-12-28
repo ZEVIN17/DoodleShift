@@ -1,4 +1,5 @@
 /** Two pencils. The studio and the timer use the very same actor. */
+import { signature } from './signature'
 import { Actor, paintInk } from '../src/engine/actor'
 import { samples } from '../src/engine/samples'
 import { drawCart, drawItem, type Item } from '../src/engine/props'
@@ -522,6 +523,7 @@ export function paint(ctx: CanvasRenderingContext2D, name: Film, t: number) {
       if (scene.id === 'focus') shoot(pip, t, T, vertical, zh, W, H)
       else chapter(scene, t - scene.start, vertical, zh, () => delivery(t))
     }
+    signature(c, vertical)
   }
   c.restore()
 }

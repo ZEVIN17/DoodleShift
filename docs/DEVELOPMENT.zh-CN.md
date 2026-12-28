@@ -81,7 +81,7 @@ npm run dev
 | `npm run component` | 重建 `public/lib/doodleshift.js` 和 `desk.html`，复制 `shift.mjs`，更新[第三方声明](../public/NOTICES.txt)。同目录的声明文件需手动维护。 |
 | `npm run build` | 检查类型、刷新构建产物，生成 `dist/` 静态站点。 |
 | `npm run preview` | 在 [127.0.0.1:4272](http://127.0.0.1:4272/?lang=zh) 预览已有构建。 |
-| `npm run portable` | 重新构建站点，生成单文件 `release/DoodleShift.html` 和静态站点压缩包 `release/DoodleShift-site.zip`。 |
+| `npm run portable` | 生成 GitHub Release 的单文件离线包 `release/DoodleShift.zip`。重新构建站点，生成单文件 `release/DoodleShift.html` 和静态站点压缩包 `release/DoodleShift-site.zip`。 |
 | `npm run check:portable` | 在 Chrome 中断网检查已有单文件。追加 `-- --webkit` 可同时检查 WebKit。 |
 | `npm test` | 运行 Node 测试，包含终端命令脚本。 |
 | `npm run test:browser` 或 `npm run test:webkit` | 重新构建，在 4273 端口用单个进程执行对应浏览器测试。两条命令请分开执行。 |

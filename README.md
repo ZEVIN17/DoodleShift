@@ -16,7 +16,8 @@
 
 <p align="center">
   <a href="https://zevin17.github.io/DoodleShift/en.html"><img width="298" src="docs/media/play.png" alt="Play online"></a><br>
-  <strong>No download. No sign-up. Just draw.</strong>
+  <strong>No download. No sign-up. Just draw.</strong><br>
+  <a href="https://github.com/ZEVIN17/DoodleShift/releases/latest/download/DoodleShift.zip"><strong>↓ Download the offline studio</strong></a> · <a href="https://github.com/ZEVIN17/DoodleShift/releases/latest">Release notes</a>
 </p>
 
 <p align="center">
@@ -28,7 +29,9 @@
 
 [Open the studio](https://zevin17.github.io/DoodleShift/en.html), draw a potato and give it one lopsided ear. Hit **Bring to life** and pick a job. Your camera stays off.
 
-Going offline? [Download the ZIP](https://github.com/ZEVIN17/DoodleShift/archive/refs/heads/main.zip), unzip it and double-click **`DoodleShift.html`**. Keep the folder together for the films.
+**Play offline.** Unzip the [offline studio](https://github.com/ZEVIN17/DoodleShift/releases/latest/download/DoodleShift.zip) and double-click **`DoodleShift.html`**. The whole studio and both films live in that one file. No installer or Node.js needed.
+
+Want to change the code? [Get the source ZIP](https://github.com/ZEVIN17/DoodleShift/archive/refs/heads/main.zip).
 
 <p align="center">
   <img width="810" src="docs/media/trio.png" alt="Pip at the easel, on the pond and under the stage lights.">

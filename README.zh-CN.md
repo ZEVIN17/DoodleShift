@@ -16,7 +16,8 @@
 
 <p align="center">
   <a href="https://zevin17.github.io/DoodleShift/zh.html"><img width="298" src="docs/media/play-zh.png" alt="在线试玩"></a><br>
-  <strong>打开网页就能画，无需下载或注册。</strong>
+  <strong>打开网页就能画，无需下载或注册。</strong><br>
+  <a href="https://github.com/ZEVIN17/DoodleShift/releases/latest/download/DoodleShift.zip"><strong>↓ 一键下载离线版</strong></a> · <a href="https://github.com/ZEVIN17/DoodleShift/releases/latest">版本说明</a>
 </p>
 
 <p align="center">
@@ -28,7 +29,9 @@
 
 [打开在线画室](https://zevin17.github.io/DoodleShift/zh.html)，画颗土豆，给它添只歪耳朵。点「**让它活过来**」，再给它挑份工作。摄像头可以一直关着。
 
-想断网玩？[下载项目包](https://github.com/ZEVIN17/DoodleShift/archive/refs/heads/main.zip)，解压后双击 **`DoodleShift.html`**。保留整个文件夹就能离线观看主片。
+**带走整间画室。** 解压[离线版](https://github.com/ZEVIN17/DoodleShift/releases/latest/download/DoodleShift.zip)，双击 **`DoodleShift.html`**。画室和两支主片都装在这一个文件里，断网能玩，无需安装 Node.js。
+
+想改代码？[下载源码包](https://github.com/ZEVIN17/DoodleShift/archive/refs/heads/main.zip)。
 
 <p align="center">
   <img width="810" src="docs/media/trio-zh.png" alt="专注搭子、钓答案和口袋片场。">

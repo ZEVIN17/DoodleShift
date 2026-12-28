@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [Back to the studio](../README.md)
 
-I draw a coworker, ask it to pick lunch and give it a starring role. Both editions have their own lettering, captions and cover. Click a language to get the 1080p film with sound.
+I draw a coworker, ask it to pick lunch and give it a starring role. A smiling sun and the DoodleShift name stay in the upper left from the first stroke. Both editions have their own lettering, captions and cover. Click a language to get the 1080p film with sound.
 
 | Language | Film | Subtitles | Artwork |
 | --- | --- | --- | --- |

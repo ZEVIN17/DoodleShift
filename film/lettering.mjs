@@ -46,6 +46,9 @@ export function inspectLettering({ name, lang, frames, fps, tagline, url }) {
   if (tagline) {
     const address = transcript.get(url),
       words = transcript.get(tagline)
+    const brand = transcript.get('DoodleShift')
+    if (!brand || brand.first !== 0 || brand.last !== frames - 1)
+      throw Error(name + ' needs the brand on the first and last frame')
     if (
       !address ||
       held.size !== 5 * fps ||

@@ -79,7 +79,7 @@ try {
         src: document.images[0].currentSrc,
         video: document.querySelector('a img[src$=".webp"]').parentNode.href,
         switcher: document.links[0].getAttribute('href'),
-        topLinks: [...document.links].slice(0, 5).map(a => a.href),
+        topLinks: [...document.links].slice(0, 7).map(a => a.href),
       }))
       assert.equal(status.width, width)
       assert.equal(status.src.endsWith('-dark.png'), colorScheme === 'dark')
@@ -90,6 +90,8 @@ try {
         assert.ok(status.topLinks.includes(media + file), name + ' missing ' + file)
       }
       assert.equal(status.topLinks[1], play)
+      assert.equal(status.topLinks[2], url + '/releases/latest/download/DoodleShift.zip')
+      assert.equal(status.topLinks[3], url + '/releases/latest')
       const button = p.locator('a[href="' + play + '"] img[src="docs/media/play' + suffix + '.png"]')
       assert.equal(await button.getAttribute('alt'), suffix ? '在线试玩' : 'Play online')
       const bounds = await button.boundingBox()
