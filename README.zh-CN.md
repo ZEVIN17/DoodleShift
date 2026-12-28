@@ -15,9 +15,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ZEVIN17/DoodleShift/archive/refs/heads/main.zip"><strong>↓ 下载试玩</strong></a> ·
-  <a href="#第一次上班">怎么玩</a> ·
-  <a href="#给开发者">给开发者</a>
+  <a href="https://zevin17.github.io/DoodleShift/zh.html"><img width="298" src="docs/media/play-zh.png" alt="在线试玩"></a><br>
+  <strong>打开网页就能画，无需下载或注册。</strong>
 </p>
 
 <p align="center">
@@ -27,9 +26,9 @@
 
 ## 第一次上班
 
-[下载项目包](https://github.com/ZEVIN17/DoodleShift/archive/refs/heads/main.zip)，解压后双击 **`DoodleShift.html`**。整个文件夹放在一起，断网也能看电影。不用安装，不用注册，也不用开摄像头。
+[打开在线画室](https://zevin17.github.io/DoodleShift/zh.html)，画颗土豆，给它添只歪耳朵。点「**让它活过来**」，再给它挑份工作。摄像头可以一直关着。
 
-先画颗土豆，给它添只歪耳朵。点「**让它活过来**」，再给它挑份工作。
+想断网玩？[下载项目包](https://github.com/ZEVIN17/DoodleShift/archive/refs/heads/main.zip)，解压后双击 **`DoodleShift.html`**。保留整个文件夹就能离线观看主片。
 
 <p align="center">
   <img width="810" src="docs/media/trio-zh.png" alt="专注搭子、钓答案和口袋片场。">
@@ -89,7 +88,7 @@ npm run dev
 
 在画室点「嵌入」就能换成你画的搭子。用 `await buddy.track(task)` 跟进一个 Promise，或用 `await buddy.loadCard(file)` 读回一张原图。
 
-[示例源码](public/examples/index.html) · [网页组件接口](docs/COMPONENT.zh-CN.md)
+[在线体验两个示例](https://zevin17.github.io/DoodleShift/examples/index.html?lang=zh) · [示例源码](public/examples/index.html) · [网页组件接口](docs/COMPONENT.zh-CN.md)
 
 </details>
 

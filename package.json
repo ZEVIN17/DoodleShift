@@ -7,11 +7,12 @@
     "type": "git",
     "url": "git+https://github.com/ZEVIN17/DoodleShift.git"
   },
-  "homepage": "https://github.com/ZEVIN17/DoodleShift#readme",
+  "homepage": "https://zevin17.github.io/DoodleShift/",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 4271 --strictPort",
     "build": "tsc --noEmit && node scripts/build.mjs && vite build && node scripts/pages.mjs && node scripts/portable.mjs --repo",
+    "build:pages": "npm run build && node scripts/pages.mjs --github",
     "preview": "vite preview --host 127.0.0.1 --port 4272 --strictPort",
     "test": "node --test tests/*.test.mjs",
     "film": "node film/render.mjs",

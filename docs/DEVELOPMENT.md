@@ -16,6 +16,12 @@ npm run dev
 
 The studio imports TypeScript source. Downloads and [the examples](http://127.0.0.1:4271/examples/index.html?lang=en) use files generated in `public/lib/`. The dev command refreshes them at startup. If you edit the engine, component, companion or terminal helper while the server is running, run `npm run component` and reopen the example or download a fresh copy.
 
+## Update the live studio
+
+[Play online](https://zevin17.github.io/DoodleShift/en.html) · [中文版](https://zevin17.github.io/DoodleShift/zh.html)
+
+Run `npm run build:pages` from the public checkout. It reads `homepage` in `package.json` for the sharing links and checks that the two main films have matching captions. To release, publish the contents of `dist/` including `.nojekyll` at the root of [`gh-pages`](https://github.com/ZEVIN17/DoodleShift/tree/gh-pages). Pushing to `main` alone leaves the live site unchanged. Check both links above after deployment.
+
 ## Where a stroke goes
 
 | Layer | Responsibility |

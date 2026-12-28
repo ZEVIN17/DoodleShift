@@ -15,9 +15,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ZEVIN17/DoodleShift/archive/refs/heads/main.zip"><strong>↓ Download &amp; play</strong></a> ·
-  <a href="#your-first-shift">How to play</a> ·
-  <a href="#for-developers">For developers</a>
+  <a href="https://zevin17.github.io/DoodleShift/en.html"><img width="298" src="docs/media/play.png" alt="Play online"></a><br>
+  <strong>No download. No sign-up. Just draw.</strong>
 </p>
 
 <p align="center">
@@ -27,9 +26,9 @@
 
 ## Your first shift
 
-[Download the ZIP](https://github.com/ZEVIN17/DoodleShift/archive/refs/heads/main.zip), unzip it and double-click **`DoodleShift.html`**. Keep the folder together for the films. No install, account or camera needed.
+[Open the studio](https://zevin17.github.io/DoodleShift/en.html), draw a potato and give it one lopsided ear. Hit **Bring to life** and pick a job. Your camera stays off.
 
-Draw a potato. Give it one lopsided ear. Hit **Bring to life** and pick a job.
+Going offline? [Download the ZIP](https://github.com/ZEVIN17/DoodleShift/archive/refs/heads/main.zip), unzip it and double-click **`DoodleShift.html`**. Keep the folder together for the films.
 
 <p align="center">
   <img width="810" src="docs/media/trio.png" alt="Pip at the easel, on the pond and under the stage lights.">
@@ -89,7 +88,7 @@ Put [doodleshift.js](public/lib/doodleshift.js) beside an HTML file and paste th
 
 Use **Embed** in the studio for your own actor. Try `await buddy.track(task)` to follow a promise or `await buddy.loadCard(file)` to bring back a drawing.
 
-[Live example source](public/examples/index.html) · [Web component API](docs/COMPONENT.md)
+[Try both examples](https://zevin17.github.io/DoodleShift/examples/index.html?lang=en) · [Example source](public/examples/index.html) · [Web component API](docs/COMPONENT.md)
 
 </details>
 

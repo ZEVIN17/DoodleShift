@@ -2,7 +2,7 @@
 
 [简体中文](JOBS.zh-CN.md) · [Studio](../README.md) · [56-second film](../public/media/trailer.mp4)
 
-Unzip the [project](https://github.com/ZEVIN17/DoodleShift/archive/refs/heads/main.zip) and open `DoodleShift.html` or run `npm ci && npm run dev` and [open the studio](http://127.0.0.1:4271/?lang=en). Choose **Bring to life**. Pick Focus buddy, Decision pond or Pocket stage directly on the paper. Try the 30-second session in the separate focus window. Close the pond or stage to return to the drawing. The drafts stay until you reload or change drawings.
+[Play online](https://zevin17.github.io/DoodleShift/en.html) and choose **Bring to life**. Pick Focus buddy, Decision pond or Pocket stage directly on the paper. Try the 30-second session in the separate focus window. Close the pond or stage to return to the drawing. The drafts stay until you reload or change drawings.
 
 ![Three front-row choices and New jobs](../public/media/jobs.png)
 

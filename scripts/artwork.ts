@@ -122,7 +122,7 @@ export async function prepare(svg: string) {
   await document.fonts.load('900 50px Nunito')
   await document.fonts.load(
     '400 56px ZCool',
-    '我画了个搭子它也画了个我干劲十足紧张大师有点暴脾气爱做白日梦'
+    '我画了个搭子它也画了个我干劲十足紧张大师有点暴脾气爱做白日梦在线试玩'
   )
 }
 function social(zh: boolean) {
@@ -206,11 +206,40 @@ function roster(zh: boolean) {
     })
   }
 }
+function playButton(zh: boolean) {
+  begin(936, 222, 'transparent')
+  // The button is rendered at roughly three times its display size for high-DPI screens.
+  box(77, 29, 782, 170, 56, INK, 10)
+  box(77, 16, 782, 170, 56, '#ffda59', 10)
+  actor(0, 183, 167, 108, { wave: 0.95, mood: 'happy', tilt: -0.09, time: 1.6 })
+  if (zh) {
+    c.letterSpacing = '9px'
+    text('在线试玩', 484, 136, 98, INK, 'ZCool', 400)
+  } else {
+    c.letterSpacing = '-1.5px'
+    text('Play online', 477, 127, 79, INK, 'Fredoka', 680)
+  }
+  box(706, 46, 111, 111, 56, BLUE, 7)
+  c.beginPath()
+  c.moveTo(738, 101)
+  c.lineTo(783, 101)
+  c.moveTo(763, 79)
+  c.lineTo(785, 101)
+  c.lineTo(763, 123)
+  c.lineWidth = 12
+  c.strokeStyle = paper
+  c.stroke()
+  spark(38, 61, 31, '#ffda59')
+  spark(888, 131, 29, '#ffda59')
+  spark(911, 76, 15, paper)
+}
+
 export function render(asset: string) {
   if (asset.startsWith('wordmark')) {
     begin(1200, 245, 'transparent')
     logo(600, 178, 174, asset.endsWith('dark') ? paper : INK)
-  } else if (asset.startsWith('social')) social(asset.endsWith('-zh'))
+  } else if (asset.startsWith('play')) playButton(asset.endsWith('-zh'))
+  else if (asset.startsWith('social')) social(asset.endsWith('-zh'))
   else if (asset.startsWith('team')) roster(asset.endsWith('-zh'))
   else if (asset === 'icon') {
     begin(512, 512, 'transparent')

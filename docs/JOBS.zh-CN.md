@@ -2,7 +2,7 @@
 
 [English](JOBS.md) · [中文画室](../README.zh-CN.md) · [看 56 秒主片](../public/media/trailer-zh.mp4)
 
-解压[项目包](https://github.com/ZEVIN17/DoodleShift/archive/refs/heads/main.zip)，双击根目录的 `DoodleShift.html`，或运行 `npm ci && npm run dev` 并进入[画室](http://127.0.0.1:4271/?lang=zh)。点「让它活过来」。画纸下方可以直接打开专注搭子、钓答案和口袋片场。专注搭子单独开窗，选 30 秒可以很快看到它给你的画像。关闭鱼塘或片场即可回画室。两处的草稿会保留到刷新或换画。
+打开[在线画室](https://zevin17.github.io/DoodleShift/zh.html)，点「让它活过来」。画纸下方可以直接打开专注搭子、钓答案和口袋片场。专注搭子单独开窗，选 30 秒可以很快看到它给你的画像。关闭鱼塘或片场即可回画室。两处的草稿会保留到刷新或换画。
 
 ![三个主功能和新工作](../public/media/jobs-zh.png)
 

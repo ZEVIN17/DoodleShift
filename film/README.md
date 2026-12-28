@@ -9,7 +9,7 @@ I draw a coworker, ask it to pick lunch and give it a starring role. Both editio
 | English | [MP4](https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer.mp4) | [SRT](../public/media/trailer.srt) · [WebVTT](../public/media/trailer.vtt) | [Cover](../public/media/poster.png) · [Loop](../docs/media/trailer.webp) |
 | 简体中文 | [MP4](https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer-zh.mp4) | [SRT](../public/media/trailer-zh.srt) · [WebVTT](../public/media/trailer-zh.vtt) | [封面](../public/media/poster-zh.png) · [动图](../docs/media/trailer-zh.webp) |
 
-**Switch mid-scene.** Unzip the [project](https://github.com/ZEVIN17/DoodleShift/archive/refs/heads/main.zip), open `DoodleShift.html` and choose **Watch trailer**. Switch languages at 0:23 to see the same fishing line dip into a different menu.
+**Switch mid-scene.** [Open the online studio](https://zevin17.github.io/DoodleShift/en.html) and choose **Watch trailer**. Switch languages at 0:23 to see the same fishing line dip into a different menu.
 
 ## What happens on screen
 

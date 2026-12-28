@@ -16,6 +16,12 @@ npm run dev
 
 开发中的画室直接读取 TypeScript 源码。[独立示例](http://127.0.0.1:4271/examples/index.html?lang=zh)和用户下载的文件则使用 `public/lib/` 里的构建产物。启动开发服务时会生成一遍。如果服务已在运行，改过动画引擎、组件、小窗或终端脚本后，请再跑一次 `npm run component`，然后重开示例或重新下载。
 
+## 更新在线画室
+
+[中文试玩](https://zevin17.github.io/DoodleShift/zh.html) · [English](https://zevin17.github.io/DoodleShift/en.html)
+
+在公开仓库的工作目录里运行 `npm run build:pages`。脚本会根据 `package.json` 的 `homepage` 生成分享链接，检查站点只包含中英两支横屏主片及其字幕。发布时，把 `dist/` 里的全部内容连同 `.nojekyll` 一起提交到 [`gh-pages`](https://github.com/ZEVIN17/DoodleShift/tree/gh-pages) 分支根目录。单独更新 `main` 不会触发网站更新。部署完成后，用上方两个链接分别试玩。
+
 ## 从一笔涂鸦到一个角色
 
 | 模块 | 负责什么 |

@@ -9,7 +9,7 @@
 | 简体中文 | [MP4](https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer-zh.mp4) | [SRT](../public/media/trailer-zh.srt) · [WebVTT](../public/media/trailer-zh.vtt) | [封面](../public/media/poster-zh.png) · [动图](../docs/media/trailer-zh.webp) |
 | English | [MP4](https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer.mp4) | [SRT](../public/media/trailer.srt) · [WebVTT](../public/media/trailer.vtt) | [Cover](../public/media/poster.png) · [Loop](../docs/media/trailer.webp) |
 
-**看到一半也能换语言。** 解压[项目包](https://github.com/ZEVIN17/DoodleShift/archive/refs/heads/main.zip)，打开 `DoodleShift.html`，点「看短片」。在第 23 秒切换语言，看看鱼竿下的菜单有什么变化。
+**看到一半也能换语言。** [打开在线画室](https://zevin17.github.io/DoodleShift/zh.html)，点「看短片」。在第 23 秒切换语言，看看鱼竿下的菜单有什么变化。
 
 ## 一分钟不到，搭子干了什么
 

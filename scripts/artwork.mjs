@@ -35,9 +35,13 @@ try {
   await page.setContent('<style>' + fonts.join('') + '</style>')
   await page.addScriptTag({ content: source.outputFiles[0].text })
   await page.evaluate(svg => Art.prepare(svg), await readFile('public/logo.svg', 'base64'))
-  for (const name of ['icon', 'wordmark', 'wordmark-dark', 'social', 'team', 'social-zh', 'team-zh']) {
+  const names = process.argv.includes('--play')
+    ? []
+    : ['icon', 'wordmark', 'wordmark-dark', 'social', 'team', 'social-zh', 'team-zh']
+  for (const name of [...names, 'play', 'play-zh']) {
     const result = await page.evaluate(id => Art.render(id), name)
-    await writeFile('public/media/' + name + '.png', Buffer.from(result, 'base64'))
+    const folder = name.startsWith('play') ? 'docs/media/' : 'public/media/'
+    await writeFile(folder + name + '.png', Buffer.from(result, 'base64'))
   }
 } finally {
   await chrome.close()

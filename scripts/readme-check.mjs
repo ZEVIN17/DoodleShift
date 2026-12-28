@@ -33,6 +33,7 @@ try {
   for (const name of ['README.md', 'README.zh-CN.md']) {
     const file = resolve(output, name + '.html')
     const suffix = name.includes('zh-CN') ? '-zh' : ''
+    const play = 'https://zevin17.github.io/DoodleShift/' + (suffix ? 'zh.html' : 'en.html')
     const other = suffix ? 'README.md' : 'README.zh-CN.md'
     const hero = 'docs/media/trailer' + suffix + '.webp'
     const meta = await sharp(hero, { animated: true }).metadata()
@@ -78,7 +79,7 @@ try {
         src: document.images[0].currentSrc,
         video: document.querySelector('a img[src$=".webp"]').parentNode.href,
         switcher: document.links[0].getAttribute('href'),
-        topLinks: [...document.links].slice(0, 8).map(a => a.href),
+        topLinks: [...document.links].slice(0, 5).map(a => a.href),
       }))
       assert.equal(status.width, width)
       assert.equal(status.src.endsWith('-dark.png'), colorScheme === 'dark')
@@ -88,7 +89,13 @@ try {
       for (const file of ['trailer.mp4', 'trailer-zh.mp4']) {
         assert.ok(status.topLinks.includes(media + file), name + ' missing ' + file)
       }
-      assert.ok(status.topLinks.includes(url + '/archive/refs/heads/main.zip'))
+      assert.equal(status.topLinks[1], play)
+      const button = p.locator('a[href="' + play + '"] img[src="docs/media/play' + suffix + '.png"]')
+      assert.equal(await button.getAttribute('alt'), suffix ? '在线试玩' : 'Play online')
+      const bounds = await button.boundingBox()
+      const film = await p.locator('img[src$=".webp"]').boundingBox()
+      assert.ok(bounds && bounds.y < 450 && bounds.width >= 245 && bounds.y + bounds.height <= film.y)
+      assert.equal(await p.locator('a[href="' + url + '/archive/refs/heads/main.zip"]').count(), 1)
       await p.screenshot({ path: resolve(output, name + '-' + colorScheme + '.png') })
       const clip = p.locator('img[src="docs/media/trio' + suffix + '.png"]')
       const videos = await p.locator('a[href$=".mp4"]').evaluateAll(links => links.map(a => a.href))
