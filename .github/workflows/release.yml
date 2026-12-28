@@ -1,0 +1,62 @@
+name: Publish the offline studio
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/releases/v*.md']
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: offline-studio-release
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'ZEVIN17/DoodleShift'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Read the exact source archive and bilingual release notes
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/tarball/$GITHUB_SHA" | tar -xz --strip-components=1
+          tag="v$(node -p 'require("./package.json").version')"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test -s ".github/releases/$tag.md"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Already published $tag. Keeping that download intact."
+            exit 0
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v6
+        if: steps.source.outputs.tag
+        with:
+          node-version: 24
+      - name: Build and check the single-file ZIP
+        if: steps.source.outputs.tag
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npm run portable
+          file=release/DoodleShift.zip
+          test "$(unzip -Z1 "$file")" = DoodleShift.html
+          unzip -p "$file" DoodleShift.html | cmp - release/DoodleShift.html
+          npm run check:portable
+      - name: Publish the checked bundle and its checksum
+        if: steps.source.outputs.tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.source.outputs.tag }}
+        run: |
+          set -euo pipefail
+          file=release/DoodleShift.zip
+          cp ".github/releases/$TAG.md" release/notes.md
+          printf '\n<details>\n<summary>SHA-256 · DoodleShift.zip</summary>\n\n`%s`\n\n</details>\n' \
+            "$(sha256sum "$file" | cut -d ' ' -f 1)" >> release/notes.md
+          gh release create "$TAG" "$file" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "DoodleShift ${TAG#v} · Draw a buddy, take it home" --notes-file release/notes.md
