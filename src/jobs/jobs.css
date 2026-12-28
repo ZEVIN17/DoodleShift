@@ -1,0 +1,647 @@
+dialog.workshop {
+  --water: #a9e4fc;
+  --sun: #ffdb62;
+  --strawberry: #ffb9c6;
+  width: min(94vw, 824px);
+  max-width: calc(100vw - 20px);
+  max-height: 94svh;
+  padding: 21px 22px 24px;
+}
+.workshop #jobs-back,
+.workshop #close {
+  position: absolute;
+  top: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+.workshop #jobs-back {
+  left: 14px;
+}
+.workshop #jobs-back:hover {
+  background: #ffe9a9;
+}
+.workshop h2 {
+  width: fit-content;
+  max-width: calc(100% - 82px);
+  font-size: 30px;
+  margin-bottom: 18px;
+  text-wrap: balance;
+}
+dialog.hall {
+  background: #fff7da;
+}
+.hall h2 {
+  transform: rotate(-3deg);
+  font-size: 35px;
+}
+.hall h2::after {
+  content: '';
+  display: block;
+  width: 91%;
+  height: 5px;
+  background: var(--strawberry);
+  border-radius: 30% 60% 15% 40%;
+  margin: -4px auto 0;
+}
+.listing {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 17px;
+}
+.opening {
+  width: calc(33.333% - 12px);
+  max-width: 258px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: var(--paper);
+  border: 2.5px solid;
+  border-radius: 18px;
+  padding: 9px 9px 14px;
+  box-shadow: var(--shadow);
+  position: relative;
+  text-align: left;
+  gap: 0;
+}
+.opening canvas {
+  width: 100%;
+  border: 2px solid;
+  border-radius: 12px;
+  display: block;
+}
+.opening > span {
+  display: block;
+  padding: 15px 4px 0;
+  width: 100%;
+}
+.opening b {
+  font: 670 23px/1.06 var(--fat);
+  display: block;
+  margin-bottom: 8px;
+}
+.opening span span {
+  display: block;
+  font-size: 15px;
+  line-height: 1.33;
+  color: #5b534b;
+  text-wrap: pretty;
+}
+.opening > svg {
+  position: absolute;
+  right: 12px;
+  top: calc(100% - 78px);
+  display: none;
+}
+.workshop button:hover:enabled {
+  transform: none;
+}
+.opening canvas {
+  transition: transform 0.17s ease;
+}
+.opening:hover:enabled canvas {
+  transform: rotate(-1.45deg) scale(1.02);
+}
+.opening:hover:enabled {
+  box-shadow: 1px 7px var(--ink);
+  background: #fff;
+}
+.at-work .sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(236px, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+.job-scene {
+  width: min(100%, max(207px, 94svh - 114px));
+  margin: auto;
+  min-width: 0;
+  position: relative;
+}
+#job-scene {
+  display: block;
+  width: 100%;
+  border: 2.5px solid var(--ink);
+  border-radius: 17px;
+  user-select: none;
+  aspect-ratio: 1;
+  box-sizing: content-box;
+  max-width: calc(100% - 5px);
+}
+.instructions {
+  font-weight: 800;
+  font-size: 16px;
+  text-align: left;
+  min-width: 0;
+  position: relative;
+}
+.instructions b.job-lead {
+  display: block;
+  font: 680 25px/1.14 var(--fat);
+  margin-bottom: 9px;
+  text-wrap: balance;
+}
+.instructions .small {
+  font:
+    800 14px/1.36 'Nunito Variable',
+    system-ui,
+    sans-serif;
+  color: #575063;
+  text-wrap: pretty;
+}
+.instructions .row {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  justify-content: center;
+}
+.instructions .row .key {
+  white-space: nowrap;
+}
+.instructions .key {
+  flex: 1 1 0;
+  min-width: 0;
+  gap: 6px;
+  padding: 11px 9px;
+  margin-bottom: 5px;
+}
+.instructions .main-act {
+  width: 100%;
+}
+.instructions .key svg {
+  width: 19px;
+}
+.instructions textarea {
+  font:
+    780 17px/1.42 'Nunito Variable',
+    system-ui,
+    sans-serif;
+  background: white;
+  height: 163px;
+  resize: none;
+  padding: 10px 14px;
+}
+.instructions button:disabled {
+  opacity: 0.53;
+}
+.job-gifts {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin-top: 8px;
+}
+.job-gifts button,
+.tools-link {
+  color: #2443d6;
+  font-size: 15px;
+  gap: 5px;
+  min-height: 32px;
+}
+.job-gifts svg,
+.tools-link svg {
+  width: 18px;
+  height: 18px;
+}
+#job-feedback {
+  font-size: 14px;
+  text-align: center;
+  display: block;
+}
+#job-feedback:empty {
+  display: none;
+}
+@media (max-width: 680px) and (min-height: 521px), (max-width: 520px) {
+  dialog.workshop {
+    width: min(94vw, 475px);
+    padding: 14px 13px 16px;
+  }
+  .listing {
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+  .opening {
+    flex-direction: row;
+    padding: 7px;
+    gap: 12px;
+    width: 100%;
+    max-width: none;
+    align-items: center;
+  }
+  .opening > span {
+    padding: 0;
+    width: auto;
+    flex: 1;
+    min-width: 0;
+  }
+  .opening span span {
+    font-size: clamp(13px, 3.65vw, 16px);
+  }
+  .opening b {
+    font-size: clamp(18px, 5.1vw, 23px);
+    margin-bottom: 5px;
+  }
+  .opening canvas {
+    width: clamp(76px, min(28vw, 19svh), 130px);
+  }
+  .opening > svg {
+    display: block;
+    position: static;
+  }
+  .at-work .sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .job-scene {
+    width: min(100%, max(182px, 94svh - 332px));
+  }
+  .instructions {
+    width: 100%;
+    font-size: 15px;
+  }
+  .instructions b.job-lead {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+  .instructions textarea {
+    height: 100px;
+    margin: 7px 0;
+    padding: 7px 11px;
+    font-size: 16px;
+    line-height: 1.28;
+  }
+  .instructions .small {
+    font-size: 13px;
+  }
+  .instructions .key {
+    padding-block: 8px;
+  }
+  .job-gifts {
+    margin-top: 3px;
+  }
+}
+@media (max-width: 680px), (max-height: 570px) {
+  .workshop #jobs-back,
+  .workshop #close {
+    top: 7px;
+  }
+  .workshop #jobs-back {
+    left: 7px;
+  }
+  .workshop #close {
+    right: 7px;
+  }
+  .workshop h2 {
+    font-size: 24px;
+    margin-bottom: 13px;
+  }
+  .workshop.hall h2 {
+    font-size: 28px;
+    margin-bottom: 19px;
+  }
+}
+@media (max-height: 520px) and (min-width: 521px) {
+  dialog.workshop {
+    padding: 12px;
+    max-height: 96svh;
+  }
+  .workshop.hall h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+  .listing {
+    gap: 9px;
+  }
+  .opening {
+    align-items: center;
+    padding: 6px;
+    width: calc(33.33% - 6px);
+  }
+  .opening canvas {
+    width: min(100%, max(70px, 96svh - 164px));
+  }
+  .opening > span {
+    padding: 8px 1px 3px;
+    text-align: center;
+  }
+  .opening span span {
+    font-size: 12px;
+  }
+  .opening b {
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+  .at-work .sheet {
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr) minmax(241px, 1fr);
+  }
+  .job-scene {
+    width: min(100%, max(180px, 96svh - 78px));
+  }
+  .workshop h2 {
+    font-size: 23px;
+    margin-bottom: 9px;
+  }
+  .instructions {
+    font-size: 14px;
+  }
+  .instructions .key {
+    padding: 7px;
+    font-size: 14px;
+  }
+  .instructions textarea {
+    font-size: 16px;
+    height: 85px;
+    padding: 5px 9px;
+    line-height: 1.25;
+    margin-block: 6px;
+  }
+  .instructions .small {
+    font-size: 12px;
+  }
+  .instructions b.job-lead {
+    font-size: 18px;
+    margin-bottom: 5px;
+  }
+}
+.fish-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  margin: -7px 0 7px;
+  font-size: 14px;
+  color: #534f5b;
+}
+.fish-meta .warning {
+  color: #ae3222;
+}
+#fish-catch,
+#fish-wait {
+  text-align: center;
+}
+#fish-left {
+  margin: 0 0 19px;
+}
+.catch {
+  display: block;
+  font:
+    900 30px/1.18 'Nunito Variable',
+    system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  margin: 10px auto 12px;
+}
+.fish .key.main-act {
+  background: var(--blue);
+}
+.fish .key.main-act:enabled:hover {
+  background: #233ed4;
+}
+@media (max-width: 680px), (max-height: 520px) {
+  .fish-meta {
+    margin: -5px 0 2px;
+    font-size: 13px;
+  }
+  .fish-meta .tools-link {
+    font-size: 13px;
+  }
+  #fish-left {
+    margin-bottom: 10px;
+  }
+  .catch {
+    font-size: 22px;
+    margin: 4px auto 7px;
+  }
+}
+
+@media (max-height: 630px) and (max-width: 520px),
+  (min-height: 521px) and (max-height: 560px) and (max-width: 680px) {
+  .fish:has(#fish-setup:not([hidden])) .job-lead {
+    display: none;
+  }
+  .fish:has(#fish-setup:not([hidden])) .job-scene {
+    width: min(100%, max(188px, 94svh - 314px));
+  }
+  .fish:has(#fish-catch:not([hidden])) .job-scene {
+    width: min(100%, max(188px, 94svh - 320px));
+  }
+}
+
+#job-scene.plot,
+#job-scene.recordable {
+  cursor: crosshair;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+.flight-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0;
+}
+.flight-stats .low,
+#flight-tip.failed {
+  color: #b0361b;
+}
+#arrived,
+#enroute {
+  text-align: center;
+}
+#airtime,
+#delivery {
+  margin: 0 0 14px;
+}
+.night .main-act {
+  margin-top: 10px;
+  background: var(--blue);
+}
+.night .main-act:hover:enabled {
+  background: #213dcf;
+}
+@media (max-width: 680px), (max-height: 570px) {
+  .flight-stats {
+    margin: 2px 0;
+  }
+  .night .main-act {
+    margin-top: 5px;
+  }
+}
+
+.slate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(88px, 33%);
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.slate input,
+.slate select {
+  height: 43px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 6px 10px;
+  font:
+    800 16px/1.22 'Nunito Variable',
+    system-ui,
+    sans-serif;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  border-radius: 12px;
+  background: white;
+}
+.slate select {
+  padding-inline: 5px;
+  background: #ffdf68;
+  cursor: pointer;
+}
+#directions {
+  margin-bottom: 14px;
+}
+#record {
+  background: #b4283a;
+}
+#record:hover:enabled {
+  background: #982538;
+}
+#countdown {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 20px;
+  color: #ad1c31;
+}
+#countdown span::before {
+  content: '';
+  display: inline-block;
+  background: #cc2644;
+  border-radius: 100%;
+  height: 13px;
+  width: 13px;
+  margin-right: 6px;
+}
+#timing {
+  width: 100%;
+  accent-color: #ce3046;
+  margin: 6px 0;
+}
+#calls {
+  gap: 9px;
+  margin-top: 12px;
+}
+#calls button {
+  flex: 1 1 0;
+  min-height: 36px;
+  font-size: 15px;
+  border: 2px solid;
+  border-radius: 24px;
+  background: #ffd0d9;
+}
+#calls button:nth-child(2) {
+  background: #ffdc67;
+}
+#calls button:nth-child(3) {
+  background: #b8dfff;
+}
+#calls button:hover:enabled {
+  box-shadow: 0 2px var(--ink);
+}
+#calls button:active:enabled {
+  transform: translateY(2px);
+}
+#scrub {
+  margin-bottom: 10px;
+}
+#play-pause {
+  width: 40px;
+  height: 36px;
+  border-radius: 50%;
+}
+#position {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  height: 32px;
+  cursor: pointer;
+  accent-color: var(--blue);
+  flex: 1;
+}
+@media (max-width: 680px), (max-height: 570px) {
+  .slate {
+    margin-bottom: 8px;
+  }
+  .slate input,
+  .slate select {
+    height: 37px;
+    font-size: 16px;
+  }
+  #directions,
+  #scrub {
+    margin-bottom: 6px;
+  }
+  #calls {
+    margin-top: 6px;
+  }
+  #calls button {
+    font-size: 14px;
+  }
+}
+
+#again-here {
+  margin: 10px auto 15px;
+  width: 100%;
+}
+.instructions .export-tip {
+  text-align: center;
+  margin: 4px auto 0;
+  font-size: 13px;
+}
+.show .export-tip {
+  max-width: 265px;
+}
+@media (max-width: 680px), (max-height: 550px) {
+  .instructions .export-tip {
+    font-size: 12px;
+  }
+}
+
+.neighbourhood {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.neighbourhood b.job-lead {
+  margin: 0;
+  font-size: clamp(17px, 2.2vw, 22px);
+}
+#day-route {
+  font-size: 14px;
+  border-radius: 18px;
+  min-height: 31px;
+  padding: 3px 11px;
+  background: #ffde64;
+  color: var(--ink);
+  border: 2px solid;
+  white-space: nowrap;
+}
+#day-route:hover:enabled {
+  background: #fff6cb;
+}
+@media (max-height: 610px), (max-width: 680px) {
+  .neighbourhood {
+    margin-bottom: 5px;
+  }
+  #day-route {
+    padding-inline: 8px;
+    min-height: 28px;
+    font-size: 13px;
+  }
+}

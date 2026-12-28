@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf5e9" />
+    <title>Give your site a coworker · DoodleShift</title>
+    <link rel="icon" href="../logo.svg" />
+    <style>
+      :root {
+        --ink: #201f25;
+        --blue: #334ff3;
+        --paper: #fffef9;
+        --round: ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
+        font: 650 16px/1.4 var(--round);
+        color: var(--ink);
+        background: #faf5e9;
+        -webkit-font-smoothing: antialiased;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body,
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      main {
+        width: min(1060px, 92%);
+        margin: auto;
+        padding: 28px 0;
+      }
+      header,
+      .intro,
+      .row,
+      footer,
+      .head,
+      .actions,
+      button,
+      .key,
+      .brand,
+      .label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .head,
+      header,
+      .intro,
+      footer {
+        justify-content: space-between;
+      }
+      button,
+      a,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      a,
+      button,
+      summary {
+        touch-action: manipulation;
+      }
+      button {
+        padding: 0;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+      a,
+      summary,
+      .link {
+        color: #233dbd;
+        font-weight: 750;
+        text-underline-offset: 4px;
+      }
+      svg {
+        width: 22px;
+        height: 22px;
+        flex: none;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+      }
+      :focus-visible {
+        outline: 3px solid #d14928;
+        outline-offset: 4px;
+      }
+      .key {
+        border: 2px solid var(--ink);
+        border-radius: 14px;
+        box-shadow: 0 3px var(--ink);
+        background: var(--paper);
+        font-weight: 800;
+        padding: 9px 16px;
+        text-decoration: none;
+        color: var(--ink);
+        justify-content: center;
+        min-height: 45px;
+        white-space: nowrap;
+        gap: 7px;
+      }
+      .key:hover,
+      #choose:hover,
+      #choose.drag {
+        background: #fff1bc;
+      }
+      .key:active {
+        box-shadow: 0 1px var(--ink);
+        transform: translateY(2px);
+      }
+      .primary {
+        color: white;
+        background: var(--blue);
+      }
+      .primary:hover {
+        background: #223bce;
+      }
+      .brand {
+        font: 900 29px/1 var(--round);
+        letter-spacing: -1px;
+        transform: rotate(-2deg);
+        gap: 6px;
+      }
+      .brand img {
+        width: 40px;
+      }
+      #language {
+        font-size: 15px;
+        font-weight: 750;
+        min-height: 44px;
+        padding: 0 6px;
+      }
+      #script {
+        border-radius: 40px;
+      }
+      .intro {
+        margin: clamp(28px, 6vh, 64px) 0 32px;
+        gap: 24px;
+      }
+      h1 {
+        font-size: clamp(35px, 4.45vw, 55px);
+        line-height: 1.12;
+        letter-spacing: -0.05em;
+        font-weight: 900;
+      }
+      :lang(zh) h1 {
+        letter-spacing: -0.035em;
+      }
+      h1 em {
+        position: relative;
+        white-space: nowrap;
+        display: inline-block;
+        color: var(--blue);
+        transform: rotate(-2deg);
+        font-style: normal;
+      }
+      h1 svg {
+        position: absolute;
+        top: 92%;
+        left: 4%;
+        width: 95%;
+        height: 24%;
+        stroke-width: 3;
+      }
+      .intro p {
+        margin-top: 18px;
+        color: #504e58;
+        text-wrap: pretty;
+      }
+      #choose {
+        width: 252px;
+        flex: none;
+        text-align: left;
+        border: 2px dashed #8d795c;
+        border-radius: 16px;
+        background: #fff9e9;
+        padding: 15px 16px;
+        gap: 13px;
+      }
+      #choose svg {
+        width: 41px;
+        height: 41px;
+        transform: rotate(-7deg);
+      }
+      #choose strong,
+      #choose small {
+        display: block;
+      }
+      #choose strong {
+        font-size: 17px;
+        font-weight: 850;
+      }
+      #choose small {
+        font-size: 14px;
+        color: #615433;
+        margin-top: 2px;
+      }
+      #note:not(:empty) {
+        color: #124f3d;
+        margin: -12px 0 22px;
+        font-size: 15px;
+        text-align: right;
+      }
+      #note.problem,
+      #result.bad {
+        color: #a02c20;
+      }
+      .cases {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+        gap: 24px;
+      }
+      section {
+        background: var(--paper);
+        border: 2px solid;
+        border-radius: 20px;
+        box-shadow: 0 5px var(--ink);
+        padding: 22px 24px 8px;
+        min-width: 0;
+        position: relative;
+      }
+      .head {
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+      }
+      h2 {
+        font-size: clamp(22px, 2.1vw, 27px);
+        letter-spacing: -0.04em;
+        font-weight: 850;
+      }
+      .label {
+        font-size: 15px;
+        transform: rotate(2deg);
+        gap: 7px;
+        border: 2px solid;
+        border-radius: 20px;
+        max-width: 100%;
+        background: #ffda6d;
+        padding: 3px 13px 3px 9px;
+        font-weight: 780;
+      }
+      .label::before {
+        content: '';
+        flex: none;
+        width: 7px;
+        height: 7px;
+        border: 1.5px solid;
+        border-radius: 100%;
+        background: var(--paper);
+      }
+      bdi {
+        overflow-wrap: anywhere;
+      }
+      section + section .label {
+        background: #b7eace;
+        transform: rotate(-2deg);
+      }
+      doodle-shift {
+        display: block;
+        width: 100%;
+        height: clamp(190px, 26vh, 236px);
+        margin: 16px 0 19px;
+        border-radius: 12px;
+        background-color: #fffaea;
+        background-image: radial-gradient(#dfd0b2 1px, transparent 1px);
+        background-size: 16px 16px;
+      }
+      #inspector {
+        background-color: #f0f6ff;
+        background-image:
+          linear-gradient(#dce6f5 1px, transparent 1px),
+          linear-gradient(90deg, #dce6f5 1px, transparent 1px);
+        background-size: 20px 20px;
+      }
+      [data-buy] {
+        flex: 1;
+        padding: 6px;
+        gap: 5px;
+      }
+      [data-buy] svg {
+        width: 27px;
+        height: 27px;
+        stroke-width: 1.8;
+      }
+      .actions {
+        font-size: 14px;
+        color: #565360;
+        margin: 14px 0;
+        justify-content: space-between;
+        min-height: 30px;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+      }
+      output,
+      pre {
+        overflow-wrap: anywhere;
+      }
+      #pending {
+        color: #233dbd;
+      }
+      #result.good {
+        color: #116342;
+      }
+      #mistake {
+        min-height: 30px;
+        text-decoration: underline;
+      }
+      #mistake:hover,
+      summary:hover,
+      a:not(.key):hover {
+        color: #162781;
+        text-decoration-thickness: 2px;
+      }
+      #data {
+        border: 2px solid;
+        border-radius: 12px;
+        padding: 9px 12px;
+        min-height: 45px;
+        min-width: 0;
+        flex: 1;
+        font:
+          16px/1.4 ui-monospace,
+          monospace;
+        background: white;
+      }
+      details {
+        border-top: 1.5px dashed #d1cabd;
+      }
+      summary {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        list-style: none;
+        padding: 14px 0 8px;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary::after {
+        content: '+';
+        margin-left: auto;
+        font-size: 21px;
+        line-height: 1;
+      }
+      details[open] summary::after {
+        content: '−';
+      }
+      pre,
+      textarea {
+        white-space: pre-wrap;
+        width: 100%;
+        font:
+          13.5px/1.55 ui-monospace,
+          monospace;
+        background: #242633;
+        color: #fff9e9;
+        border: 0;
+        border-radius: 11px;
+        padding: 14px;
+        margin: 9px 0 14px;
+      }
+      details p,
+      details output {
+        font-size: 14px;
+        color: #514e55;
+      }
+      details .row {
+        margin: 14px 0;
+        flex-wrap: wrap;
+      }
+      details .key {
+        font-size: 14px;
+        padding: 8px 11px;
+        min-height: 41px;
+      }
+      details output {
+        display: block;
+        margin: 10px 0;
+      }
+      footer {
+        margin-top: 28px;
+        flex-wrap: wrap;
+        gap: 12px;
+        color: #635f56;
+        font-size: 14px;
+      }
+      @media (max-width: 920px) {
+        section {
+          padding: 17px 15px 7px;
+        }
+        .cases {
+          gap: 18px;
+        }
+        .row {
+          gap: 8px;
+        }
+        [data-buy] {
+          font-size: 15px;
+        }
+        .intro {
+          gap: 15px;
+        }
+      }
+      @media (max-width: 760px) {
+        main {
+          width: min(93%, 540px);
+          padding: 18px 0;
+        }
+        .cases {
+          grid-template-columns: 1fr;
+        }
+        .intro {
+          display: block;
+          margin: 27px 0 20px;
+        }
+        .intro p {
+          margin: 14px 0 17px;
+          font-size: 15px;
+        }
+        #choose {
+          width: 100%;
+          padding: 10px 14px;
+        }
+        #choose strong {
+          font-size: 16px;
+        }
+        #choose svg {
+          width: 34px;
+          height: 34px;
+        }
+        #note:not(:empty) {
+          margin: 0 0 16px;
+          text-align: left;
+        }
+        h1 {
+          font-size: clamp(31px, 7.9vw, 40px);
+        }
+        .brand {
+          font-size: 22px;
+          gap: 4px;
+        }
+        .brand img {
+          width: 31px;
+        }
+        header .row {
+          gap: 4px;
+        }
+        #script {
+          font-size: 14px;
+          padding: 6px 10px;
+          min-height: 40px;
+        }
+        #script svg {
+          width: 18px;
+        }
+        #language {
+          font-size: 14px;
+        }
+        .label {
+          font-size: 14px;
+        }
+        doodle-shift {
+          height: 190px;
+        }
+      }
+      @media (max-width: 440px) {
+        #script {
+          font-size: 0;
+          gap: 0;
+          padding: 8px;
+        }
+        #script svg {
+          width: 21px;
+          height: 21px;
+        }
+        .intro p {
+          font-size: 14px;
+        }
+        section {
+          padding: 14px 12px 6px;
+        }
+        .row {
+          gap: 7px;
+        }
+        [data-buy] {
+          font-size: 14px;
+          padding: 4px 2px;
+          gap: 3px;
+        }
+        [data-buy] svg {
+          width: 22px;
+        }
+        doodle-shift {
+          height: 166px;
+          margin: 12px 0 15px;
+        }
+      }
+      @media (max-width: 355px) {
+        [data-buy] svg {
+          display: none;
+        }
+      }
+    </style>
+    <script src="../lib/doodleshift.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand"><img width="40" height="40" alt="" src="../logo.svg" />DoodleShift</div>
+        <div class="row">
+          <button id="language" lang="zh-CN">中文</button>
+          <a class="key" id="script" href="../lib/doodleshift.js" download>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 15v5h14v-5M12 3v12m-5-5 5 5 5-5" />
+            </svg>
+            <span data-zh="下载脚本">Get script</span>
+          </a>
+        </div>
+      </header>
+      <div class="intro">
+        <div>
+          <h1>
+            <span data-zh="给网站招个">Give your site </span
+            ><em
+              ><span data-zh="搭子。">a coworker.</span
+              ><svg aria-hidden="true" viewBox="0 0 202 15" preserveAspectRatio="none">
+                <path d="M3 11Q93-1 198 7M89 10Q146 7 193 11" /></svg
+            ></em>
+          </h1>
+          <p data-zh="送片吐司，再故意把 JSON 写错。喜欢就把代码带回自己的网站。">
+            Order toast. Break some JSON. Then take the code home.
+          </p>
+        </div>
+        <button id="choose">
+          <svg aria-hidden="true" viewBox="0 0 44 44">
+            <rect x="2" y="7" width="40" height="30" rx="5" fill="#fff" />
+            <path d="M26 17h10m-10 6h8m-8 6h4M7 30q7-12 14 0" fill="#9eb1ff" />
+            <circle cx="14" cy="18" r="5" fill="#ffda6d" />
+          </svg>
+          <span
+            ><strong data-zh="换个搬运工">Switch couriers</strong
+            ><small data-zh="点选或拖入员工证 PNG">Pick or drop an ID PNG</small></span
+          >
+        </button>
+        <input id="card" hidden type="file" accept="image/png,.png" />
+      </div>
+      <div id="note" role="status"></div>
+      <div class="cases">
+        <section>
+          <div class="head">
+            <h2 data-zh="购物车搬运工">Cart courier</h2>
+            <span class="label"><bdi id="clerk-name">Pip</bdi></span>
+          </div>
+          <doodle-shift id="clerk" job="cart"></doodle-shift>
+          <div class="row">
+            <button class="key" data-buy="toast">
+              <svg aria-hidden="true" viewBox="0 0 32 32">
+                <g transform="rotate(-9 16 16)">
+                  <path fill="#ed9943" d="M6 15C-5 1 36-1 26 15v10q0 3-3 3H9q-3 0-3-3Z" />
+                  <path fill="#fff0bd" d="M10 14C2 5 29 5 22 14v10H10Z" stroke="none" />
+                  <path d="m13 15 1-4 5 2-1 4Z" fill="#ffcb33" />
+                </g>
+              </svg>
+              <span data-zh="吐司 +">Toast +</span>
+            </button>
+            <button class="key" data-buy="apple">
+              <svg aria-hidden="true" viewBox="0 0 32 32">
+                <path fill="#fc6a51" d="M15 10C2 2 1 28 13 28L16 27C30 34 33 3 18 10Z" />
+                <path d="M16 12Q16 7 12 3M16 8Q17 1 24 3Q23 8 16 8" fill="#74ca8a" />
+                <path stroke="#fff9ed" d="M9 17q0-3 2-3" />
+              </svg>
+              <span data-zh="苹果 +">Apple +</span>
+            </button>
+            <button class="key" data-buy="cake">
+              <svg aria-hidden="true" viewBox="0 0 32 32">
+                <path d="m3 16 17-8 9 6v12L4 28Z" fill="#ffd374" />
+                <path d="m3 16 17-8 9 6-25 3Z" fill="#ffb1be" />
+                <path d="M4 22 29 20" />
+                <circle cx="19" cy="9" r="4" fill="#ff634a" />
+                <path d="M20 6q0-3 4-4" />
+              </svg>
+              <span data-zh="蛋糕 +">Cake +</span>
+            </button>
+          </div>
+          <div class="actions"><output id="cart"></output><span id="pending" role="status"></span></div>
+          <details id="cart-code">
+            <summary>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18" /></svg
+              ><span data-zh="查看配送代码">Get the courier code</span>
+            </summary>
+          </details>
+        </section>
+        <section>
+          <div class="head">
+            <h2 data-zh="JSON 检查员">JSON inspector</h2>
+            <span class="label"><bdi id="inspector-name">Pip</bdi></span>
+          </div>
+          <doodle-shift id="inspector" job="pack"></doodle-shift>
+          <form class="row" id="form">
+            <input
+              id="data"
+              aria-label="JSON"
+              spellcheck="false"
+              autocomplete="off"
+              value="[1, 2, 3]"
+            />
+            <button class="key primary" data-zh="检查">Check</button>
+          </form>
+          <div class="actions">
+            <output id="result"></output><button class="link" id="mistake"></button>
+          </div>
+          <details id="pack-code">
+            <summary>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18" /></svg
+              ><span data-zh="查看异步任务代码">Get the promise code</span>
+            </summary>
+          </details>
+        </section>
+      </div>
+      <footer>
+        <span data-zh="同一个组件，两个独立的实例。数据只在本页处理。"
+          >Two instances of one component. Everything runs on this page.</span
+        >
+        <a href="../">Draw your own worker</a>
+      </footer>
+    </main>
+    <template id="source">
+      <pre></pre>
+      <p
+        data-zh="把完整示例和 doodleshift.js 保存到同一个文件夹，打开 HTML 试试。代码里含当前角色的名字和笔迹。"
+      >
+        Save the HTML beside doodleshift.js and open it. The code includes this worker’s name and
+        drawing.
+      </p>
+      <div class="row">
+        <button class="key primary copy" data-zh="复制完整 HTML">Copy HTML</button>
+        <button class="key save" data-zh="保存 HTML">Save HTML</button>
+        <button class="link library" data-zh="下载脚本">Get script</button>
+      </div>
+      <textarea rows="5" hidden readonly></textarea>
+      <output></output>
+    </template>
+    <script>
+      // Both actors use ordinary web components. The host owns the order queue,
+      // the input value, the language and the choice of which ID file to read.
+      const $ = selector => document.querySelector(selector)
+      const clerk = $('#clerk')
+      const inspector = $('#inspector')
+      const basket = new Map()
+      const outstanding = []
+      const form = $('#form')
+      const input = $('#data')
+      let delivered = 0,
+        full = false,
+        message = '',
+        zh = false,
+        check = '',
+        preview = '',
+        request = 0
+      const t = (en, cn) => (zh ? cn : en)
+
+      function paintCart() {
+        const cn = { toast: '吐司', apple: '苹果', cake: '蛋糕' }
+        const contents = [...basket].map(([kind, n]) => (zh ? cn[kind] : kind) + ' × ' + n)
+        $('#cart').textContent = delivered
+          ? delivered + t(' delivered · ', ' 件已送达 · ') + contents.join(' / ')
+          : t('Basket empty', '购物车还是空的')
+        $('#pending').textContent = full
+          ? t('Queue full. Give those little legs a moment.', '队伍满了，让小短腿喘口气。')
+          : outstanding.length
+            ? t(outstanding.length + ' on the way', '配送中 · ' + outstanding.length)
+            : ''
+      }
+      document.querySelectorAll('[data-buy]').forEach(button => {
+        button.onclick = () => {
+          const kind = button.dataset.buy
+          full = !clerk.deliver(kind)
+          if (!full) outstanding.push(kind)
+          paintCart()
+        }
+      })
+      clerk.addEventListener('shift:delivery', ({ detail: { item } }) => {
+        outstanding.shift()
+        basket.set(item, (basket.get(item) || 0) + 1)
+        delivered++
+        full = false
+        paintCart()
+      })
+
+      function paintResult() {
+        const out = $('#result')
+        out.className = check
+        out.textContent =
+          check === 'good'
+            ? t('Valid JSON · ', 'JSON 正确 · ') + preview
+            : check === 'bad'
+              ? t('Invalid JSON. Check the brackets.', 'JSON 格式有误，请检查括号。')
+              : t('Ready to inspect', '等你来检查')
+        $('#mistake').textContent =
+          check === 'bad' ? t('Try a valid one', '试试正确示例') : t('Try a typo', '故意写错一次')
+      }
+      form.onsubmit = async event => {
+        event.preventDefault()
+        const next = ++request
+        try {
+          const value = input.value.trim()
+          await inspector.track(new Response(input.value).json())
+          if (next !== request) return
+          check = 'good'
+          const sample = Array.from(value.slice(0, 46))
+          preview = sample.slice(0, 22).join('') + (sample.length > 22 ? '…' : '')
+        } catch {
+          if (next !== request) return
+          check = 'bad'
+        }
+        paintResult()
+      }
+      $('#mistake').onclick = () => {
+        input.value = check === 'bad' ? input.defaultValue : input.defaultValue.slice(0, -1)
+        form.requestSubmit()
+      }
+
+      // This is Sprout's real doodle attribute, copied from the studio.
+      // A grumpy courier gets an eager inspector instead.
+      const sprout =
+        'v1.XZRLjhRBDETv0mxdUmXWp6vOwXI0m7kACMH9eS_cAwipZVemnXbYDvfb4-v3H99-_XzU2-PL-nHf58ejrtrOtcZxrbXXsu11Io96Rl6RY0WdNTbUs4amu8Zdyz5qDtRaUxdsPtjbZfQJhSdq-nzWPOIyddlqtosnPie5JzYVl9gIgXkhINGjCIYi8zL2Po0oTDw7IrcCtZJvnKhrrz3fQMXd8gQ2I-MxztjOAiL1etMSH27wQQImpYqYMMAnxx955EeFqc7LduOIPHODA6FwbskN_gTckhpJOiT-ADtqp_mzdm7wuUXN77M4JG8oDliTPmxWYHMm7RAHl68p7IC3qc9MdC8ncinpo-bVqSMd0UWH_kpj0G6sNC_-suQq5w0AzV6EIPRX0yIlgBya-GYtPFty838OqBSrkoZFdgRyIA3uuJ0riBuuylMXEiU_jNfMWJiUTVjkW-ilzTbpi91-WEFYzXfe6mf89383BObPda0nG2JpCdZvu7hAMrKo1YZQd72tzSjmpnbO2QQROq7eEdnfd6_7oDWWaK2wO9m5QG7TNacNXbVet7PNOkI4GhyKyzbI0SQK9bkh8MsBd6i2wgcCI4Z0u_1_OIjGg7zNIvGYLNmJrB9A3A3ryAYINxWQwvb3upPHoZDXSnkU1XvOyn9uvZ1ijeURO_kitoMCXZPdPKJmOfKvRM5edJLAONEA0yeU0c3MZNkWSUGhzYEMBBI29yWNqnvZ_e7JKbdsyNPu0gBdm-FNBkflRL15f_8N'
+      function staffInspector() {
+        if (inspector.status?.phase !== 'idle') return
+        if (clerk.status?.temper === 'grumpy') inspector.removeAttribute('doodle')
+        else inspector.setAttribute('doodle', sprout)
+      }
+      inspector.addEventListener('shift:ready', e => ($('#inspector-name').textContent = e.detail.name))
+      inspector.addEventListener('shift:state', e => {
+        if (e.detail.phase === 'idle') queueMicrotask(staffInspector)
+      })
+      clerk.addEventListener('shift:ready', e => {
+        $('#clerk-name').textContent = e.detail.name
+        // A replacement starts a new animation. The host hands over unsent items.
+        for (const kind of outstanding) clerk.deliver(kind)
+        staffInspector()
+      })
+
+      const fromDisk = location.protocol === 'file:'
+      function fileTip() {
+        return t(
+          'The script is already on disk. Open the lib folder beside examples, then copy doodleshift.js next to your HTML file.',
+          '脚本已在本机。打开与 examples 同级的 lib 文件夹，把 doodleshift.js 复制到 HTML 所在目录。'
+        )
+      }
+      // Local file links can navigate to raw source even with download set.
+      if (fromDisk) {
+        const link = $('#script')
+        const find = document.createElement('button')
+        find.id = 'script'
+        find.className = 'key'
+        find.append(...link.childNodes)
+        find.querySelector('path').setAttribute('d', 'M2 19V5h8l2 3h10v11Z M3 12h18')
+        find.onclick = () => {
+          message = 'file'
+          renderNote()
+        }
+        link.replaceWith(find)
+      }
+      function renderNote() {
+        const messages = {
+          file: fileTip(),
+          ok: t('New courier on duty. Your basket stays here.', '搬运工换班了，购物车还是原来的。'),
+          card: t(
+            'Use the original employee ID PNG saved in DoodleShift.',
+            '请选用从 DoodleShift 保存的员工证 PNG 原图。'
+          ),
+          link: t(
+            'That link was incomplete. Pip is covering the shift.',
+            '链接里的笔迹不完整，先由 Pip 来替班。'
+          ),
+        }
+        $('#note').textContent = messages[message] || ''
+        $('#note').classList.toggle('problem', message === 'card' || message === 'link')
+      }
+      let attempt = 0
+      async function swap(file) {
+        if (!file) return
+        if (file.type !== 'image/png' && !/\.png$/i.test(file.name)) {
+          message = 'card'
+          renderNote()
+          return
+        }
+        const id = ++attempt
+        const okay = await clerk.loadCard(file)
+        if (id !== attempt) return
+        message = okay ? 'ok' : 'card'
+        if (okay) resetCode()
+        renderNote()
+      }
+      const choose = $('#choose')
+      $('#card').onchange = e => {
+        const file = e.target.files[0]
+        e.target.value = ''
+        swap(file)
+      }
+      choose.onclick = () => $('#card').click()
+      window.addEventListener('dragover', e => {
+        if (!e.dataTransfer.types.includes('Files')) return
+        e.preventDefault()
+        choose.classList.add('drag')
+      })
+      window.addEventListener('dragleave', e => {
+        if (!e.relatedTarget) choose.classList.remove('drag')
+      })
+      window.addEventListener('drop', e => {
+        if (!e.dataTransfer.types.includes('Files')) return
+        e.preventDefault()
+        choose.classList.remove('drag')
+        swap(e.dataTransfer.files[0])
+      })
+
+      // The snippets are standalone pages. Only a validated, encoded doodle
+      // attribute is interpolated, never the name, JSON input or file contents.
+      function snippet(actor) {
+        const cart = actor === clerk
+        const code = actor.getAttribute('doodle')
+        const attr = code && /^v1\.[A-Za-z0-9_-]+$/.test(code) ? ' doodle="' + code + '"' : ''
+        const controls = cart
+          ? `<button id="buy">${t('Order toast', '点一片吐司')}</button>`
+          : `<input id="data" aria-label="JSON" value='[1, 2, 3]'>
+<button id="check">${t('Check', '检查')}</button>`
+        const handler = cart
+          ? `const worker = document.querySelector('#courier')
+const basket = document.querySelector('#basket')
+document.querySelector('#buy').onclick = () => {
+  if (!worker.deliver('toast')) {
+    basket.textContent = '${t('Queue full', '队伍满了')}'
+  }
+}
+worker.addEventListener('shift:delivery', e => {
+  basket.textContent = e.detail.count + '${t(' delivered', ' 件已送达')}'
+})`
+          : `const worker = document.querySelector('#inspector')
+const result = document.querySelector('#result')
+document.querySelector('#check').onclick = async () => {
+  const input = document.querySelector('#data')
+  try {
+    await worker.track(new Response(input.value).json())
+    result.textContent = '${t('Valid JSON', 'JSON 正确')}'
+  } catch {
+    result.textContent = '${t('Invalid JSON', 'JSON 格式错误')}'
+  }
+}`
+        const html = `<!doctype html>
+<html lang="${t('en', 'zh-CN')}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DoodleShift · ${cart ? t('Courier', '搬运工') : t('Inspector', '检查员')}</title>
+<style>
+body { margin: 6vh auto; width: min(90%, 360px); font: 700 17px/1.4 ui-rounded, system-ui; text-align: center; background: #faf5e9; color: #201f25 }
+main { padding: 14px; background: #fffef9; border: 2px solid; border-radius: 18px; box-shadow: 0 5px }
+h1 { font-size: 1.3em; margin: 0; overflow-wrap: anywhere }
+doodle-shift { width: 100%; background: #f1f5ff; border-radius: 12px; margin: 14px auto }
+input,button { font: inherit; padding: 8px 11px; border: 2px solid #201f25; border-radius: 12px }
+input { width: 44% }
+button { background: #334ff3; color: white; box-shadow: 0 3px #201f25; cursor: pointer }
+output { display: block; margin-top: 10px }
+</style>
+<main>
+<h1><bdi id="name"></bdi></h1>
+<doodle-shift id="${cart ? 'courier' : 'inspector'}" job="${cart ? 'cart' : 'pack'}" lang="${t('en', 'zh')}"${attr}></doodle-shift>
+${controls}
+<output id="${cart ? 'basket' : 'result'}"></output>
+</main>
+<script>
+document.addEventListener('shift:ready', e => {
+  document.querySelector('#name').textContent = e.detail.name
+})
+${handler}
+<\/script>
+<script src="./doodleshift.js"><\/script>
+</html>`
+        return { handler, html }
+      }
+      const panels = [$('#cart-code'), $('#pack-code')]
+      panels.forEach((panel, i) => {
+        const worker = i ? inspector : clerk
+        panel.append($('#source').content.cloneNode(true))
+        panel.querySelector('.library').onclick = () => {
+          if (fromDisk) panel.querySelector('output').textContent = fileTip()
+          else $('#script').click()
+        }
+        panel.querySelector('.save').onclick = () => {
+          const a = document.createElement('a')
+          a.download = i ? 'inspector.html' : 'courier.html'
+          a.href = URL.createObjectURL(
+            new Blob([snippet(worker).html], { type: 'text/html;charset=utf-8' })
+          )
+          a.click()
+          setTimeout(() => URL.revokeObjectURL(a.href), 15000)
+        }
+        panel.querySelector('.copy').onclick = async () => {
+          const area = panel.querySelector('textarea')
+          const note = panel.querySelector('output')
+          const html = snippet(worker).html
+          try {
+            await navigator.clipboard.writeText(html)
+            area.hidden = true
+            note.textContent = t('Copied!', '已复制！')
+          } catch {
+            area.hidden = false
+            area.value = html
+            area.select()
+            note.textContent = t('Copy the selected HTML.', '请复制选中的 HTML。')
+          }
+        }
+      })
+      function resetCode() {
+        panels.forEach((panel, i) => {
+          panel.querySelector('pre').textContent = snippet(i ? inspector : clerk).handler
+          panel.querySelector('output').textContent = ''
+          const area = panel.querySelector('textarea')
+          area.setAttribute('aria-label', t('Complete HTML', '完整 HTML'))
+          area.hidden = true
+          area.value = ''
+        })
+      }
+
+      const labels = [...document.querySelectorAll('[data-zh]')].map(el => [el, el.textContent])
+      const home = $('a[href="../"]')
+      function translate() {
+        document.documentElement.lang = zh ? 'zh-CN' : 'en'
+        document.title = t('Give your site a coworker', '给网站招个搭子') + ' · DoodleShift'
+        for (const [el, en] of labels) el.textContent = t(en, el.dataset.zh)
+        $('#language').lang = t('zh-CN', 'en')
+        $('#language').textContent = t('中文', 'English')
+        if (fromDisk) {
+          for (const label of document.querySelectorAll('#script span,.library'))
+            label.textContent = t('Find script', '脚本位置')
+        }
+        if (home) {
+          home.hidden = fromDisk
+          home.textContent = t('Draw your own worker', '回画室画一只')
+          home.href = '../?lang=' + t('en', 'zh')
+        }
+        clerk.lang = inspector.lang = zh ? 'zh' : 'en'
+        paintCart()
+        paintResult()
+        renderNote()
+        resetCode()
+      }
+      $('#language').onclick = () => {
+        zh = !zh
+        translate()
+      }
+      function arrival() {
+        const link = location.hash.match(/^#(zh|en)\.(.*)$/)
+        const preference =
+          link?.[1] || new URLSearchParams(location.search).get('lang') || navigator.language
+        zh = /^zh(?:-|$)/i.test(preference)
+        message = ''
+        if (link && link[2].length <= 240000 && /^v1\.[A-Za-z0-9_-]+$/.test(link[2])) {
+          clerk.setAttribute('doodle', link[2])
+        } else clerk.removeAttribute('doodle')
+        if (location.hash && (!clerk.status || !clerk.hasAttribute('doodle'))) {
+          clerk.removeAttribute('doodle')
+          message = 'link'
+        }
+        staffInspector()
+        translate()
+      }
+      window.addEventListener('hashchange', arrival)
+      arrival()
+    </script>
+  </body>
+</html>

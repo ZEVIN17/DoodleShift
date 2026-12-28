@@ -1,0 +1,273 @@
+#crew {
+  font-size: inherit;
+  gap: 6px;
+  min-height: 40px;
+}
+#crew canvas {
+  width: 45px;
+  margin-inline: -4px;
+}
+#crew:hover canvas {
+  transform: rotate(8deg);
+}
+.drawer {
+  width: min(92vw, 540px);
+}
+#roll {
+  display: grid;
+  gap: 9px;
+  max-height: clamp(130px, 40svh, 345px);
+  overflow: auto;
+  padding: 4px;
+}
+#sample-mail {
+  border-radius: 14px;
+  border: 2px solid var(--ink);
+  background: #ffedaf;
+  text-align: left;
+  box-shadow: 0 3px var(--ink);
+  padding: 10px;
+}
+#sample-mail canvas {
+  width: clamp(49px, 13vw, 78px);
+}
+#sample-mail > span {
+  flex: 1;
+}
+#sample-mail b {
+  font: 670 20px/1.15 var(--fat);
+}
+#sample-mail:hover {
+  background: #ffdf70;
+}
+#sample-mail:hover svg {
+  transform: translate(2px, -3px);
+}
+.employee {
+  display: flex;
+  align-items: stretch;
+  gap: 5px;
+}
+.employee canvas {
+  width: 78px;
+  background: #ffea9d;
+  border-radius: 10px;
+}
+.employee:nth-child(3n + 2) canvas {
+  background: #dbe7ff;
+}
+.employee:nth-child(3n + 3) canvas {
+  background: #ffe2ee;
+}
+.employee .choose {
+  flex: 1;
+  border: 2px solid var(--ink);
+  border-radius: 15px;
+  text-align: left;
+  padding: 7px;
+  background: white;
+  min-width: 0;
+}
+.choose:hover {
+  background: #fff5d5;
+}
+.choose > span {
+  flex: 1;
+  min-width: 0;
+}
+.choose bdi {
+  display: block;
+  overflow-wrap: anywhere;
+  font: 680 23px/1.1 var(--fat);
+}
+.jobline {
+  font-size: 13px;
+  display: block;
+  color: #555165;
+  margin-top: 4px;
+}
+.employee .forget {
+  font-size: 13px;
+  color: #665e53;
+  width: 45px;
+}
+.forget[data-sure] {
+  color: #ad302c;
+}
+.slot {
+  display: flex;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 800;
+  padding: 14px 5px;
+  background: #edf2ff;
+  border: 2px dashed var(--blue);
+  border-radius: 15px;
+  margin-top: 13px;
+}
+.slot b {
+  font-size: 18px;
+  margin: 6px auto 2px;
+  color: #2944d4;
+}
+.slot span {
+  font-size: 14px;
+}
+#sample-mail .jobline,
+.slot span {
+  text-wrap: balance;
+}
+.slot:focus-within,
+.slot:hover {
+  background: #dfe9ff;
+  outline: 2px solid var(--ink);
+}
+#read-error {
+  font-size: 14px;
+  color: #a72721;
+  margin-top: 9px;
+}
+#read-error.ok {
+  color: #006841;
+}
+@media (max-height: 400px) and (min-width: 490px) {
+  .drawer:has(#sample-mail) {
+    padding-block: 14px;
+  }
+  .drawer:has(#sample-mail) h2 {
+    margin-bottom: 8px;
+    font-size: 23px;
+  }
+  #drawer-list:has(#sample-mail) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 8px;
+  }
+  #sample-mail {
+    flex-wrap: wrap;
+    gap: 5px;
+    padding-block: 6px;
+  }
+  #sample-mail canvas {
+    width: 48px;
+  }
+  #sample-mail svg {
+    display: none;
+  }
+  #sample-mail b {
+    font-size: 17px;
+  }
+  .drawer:has(#sample-mail) .slot {
+    margin: 0;
+    padding-block: 7px;
+  }
+  .drawer:has(#sample-mail) :is(small, #read-error) {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .drawer:has(#sample-mail) #read-error:empty {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  #crew span {
+    display: none;
+  }
+  #crew {
+    width: 36px;
+  }
+  #crew canvas {
+    width: 43px;
+  }
+}
+@media (max-width: 370px) {
+  #crew {
+    width: 30px;
+  }
+  #crew canvas {
+    width: 38px;
+  }
+  #brand {
+    font-size: 20px;
+  }
+  nav {
+    gap: 1px;
+  }
+  #brand img {
+    width: 25px;
+  }
+}
+@media (max-width: 480px) {
+  .employee canvas {
+    width: 53px;
+  }
+  .employee .forget {
+    width: 36px;
+  }
+  .choose bdi {
+    font-size: 19px;
+  }
+  .jobline {
+    font-size: 12px;
+  }
+}
+
+.take-home #badge {
+  margin-bottom: 10px;
+}
+.take-home p.id-tip {
+  font-size: 14px;
+  line-height: 1.35;
+  margin: 5px auto 16px;
+  color: #3044b5;
+}
+.employee .sketchbook {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  justify-content: center;
+  padding-inline: 7px;
+  font-size: 13px;
+  color: #263ac5;
+  border-radius: 10px;
+}
+.employee .sketchbook:hover {
+  background: #e5eaff;
+}
+#print-view canvas {
+  width: min(100%, max(212px, 90svh - 256px));
+  display: block;
+  border: 2px solid var(--ink);
+  border-radius: 13px;
+  margin: 0 auto;
+}
+#gallery .row {
+  margin-top: 12px;
+  gap: 12px;
+}
+#gallery .row button:not(.key) {
+  min-width: 40px;
+  min-height: 36px;
+  color: var(--blue);
+}
+#page-number {
+  max-width: 70%;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+@media (max-width: 390px) {
+  .employee .sketchbook {
+    padding-inline: 3px;
+  }
+  .employee:has(.sketchbook) .choose > svg {
+    display: none;
+  }
+  .employee:has(.sketchbook) .choose {
+    gap: 5px;
+  }
+  .employee:has(.sketchbook) canvas {
+    width: 44px;
+  }
+}
