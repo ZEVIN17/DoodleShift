@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { AxeBuilder } from '@axe-core/playwright'
+import { existsSync } from 'node:fs'
 import { mkdir, readFile } from 'node:fs/promises'
 
 const folder = () => '.lab/v2/r3/' + test.info().project.name
@@ -203,9 +204,22 @@ test('each static landing page switches the bilingual main film without losing t
   page.on('pageerror', e => errors.push(e.message))
   for (const lang of ['en', 'zh']) {
     await page.goto('/' + lang + '.html')
+    const share = './media/social' + (lang === 'zh' ? '-zh' : '') + '.png'
+    const deployed = existsSync('dist/.nojekyll')
+    const home = JSON.parse(await readFile('package.json', 'utf8')).homepage
+    if (deployed) {
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        'href',
+        new URL(lang + '.html', home).href
+      )
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+        'content',
+        new URL(lang + '.html', home).href
+      )
+    }
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       'content',
-      './media/social' + (lang === 'zh' ? '-zh' : '') + '.png'
+      deployed ? new URL(share, home).href : share
     )
     await page.click('#trailer')
     await expect(page.locator('.cinema .repo')).toHaveAttribute(
