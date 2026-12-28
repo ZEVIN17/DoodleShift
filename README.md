@@ -22,7 +22,7 @@
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer.mp4"><img width="672" src="docs/media/trailer.webp" alt="I draw Pip. Pip paints my portrait, catches beef noodles for lunch and stars in a tiny movie. Open the English film with sound."></a><br>
-  <strong>56s film with sound</strong> · <a href="https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer.mp4">English</a> · <a href="https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer-zh.mp4">中文</a> · <a href="film/README.md">Captions</a>
+  <strong>↓ 56s MP4 with sound</strong> · <a href="https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer.mp4">English</a> · <a href="https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer-zh.mp4">中文</a> · <a href="film/README.md">Captions</a>
 </p>
 
 ## Your first shift

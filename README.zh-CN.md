@@ -22,7 +22,7 @@
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer-zh.mp4"><img width="672" src="docs/media/trailer-zh.webp" alt="我画出 Pip，它给我画像，钓上一碗牛肉面，还演了部小电影。点开中文有声主片。"></a><br>
-  <strong>56 秒有声主片</strong> · <a href="https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer-zh.mp4">中文</a> · <a href="https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer.mp4">English</a> · <a href="film/README.zh-CN.md">字幕与封面</a>
+  <strong>↓ 下载 56 秒有声主片</strong> · <a href="https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer-zh.mp4">中文</a> · <a href="https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer.mp4">English</a> · <a href="film/README.zh-CN.md">字幕与封面</a>
 </p>
 
 ## 第一次上班

@@ -53,7 +53,15 @@ for (const engine of process.argv.includes('--webkit') ? [chromium, webkit] : [c
         })
         await page.waitForFunction(() => {
           const video = document.querySelector('video')
-          return video.currentTime > 0.3 && video.textTracks[0].cues?.length
+          // A preserved playhead and fresh cues can arrive before WebKit decodes
+          // the replacement source. Wait for an actual frame after the seek.
+          return (
+            video.readyState >= 2 &&
+            !video.seeking &&
+            !video.paused &&
+            video.currentTime > 0.3 &&
+            video.textTracks[0].cues?.length
+          )
         })
         const media = await page
           .locator('video')
