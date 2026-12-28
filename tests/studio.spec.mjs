@@ -1,3 +1,4 @@
+import { unzipSync } from 'fflate'
 import { test, expect } from '@playwright/test'
 import { AxeBuilder } from '@axe-core/playwright'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
@@ -243,16 +244,26 @@ test('photo job rejects broken pixels, recovers and exports an actual 1280px ima
   expect((await profileCode(page)).length).toBeLessThan(4000)
 })
 
-test('employee ID, six-second animation and a completely offline toy', async ({ page }, info) => {
+test('employee ID, agent pet and a completely offline toy', async ({ page }, info) => {
   await open(page)
   await page.locator('#shuffle').click()
   await hire(page)
   await page.locator('#share').click()
   const card = await exportFile(page, '#card', info.outputPath('id.png'))
   expect([card.readUInt32BE(16), card.readUInt32BE(20)]).toEqual([1280, 800])
-  const gif = await exportFile(page, '#gif', info.outputPath('day.gif'))
-  expect(gif.subarray(0, 6).toString()).toBe('GIF89a')
-  expect(gif.readUInt16LE(6)).toBe(480)
+  await page.click('#agent-pet')
+  await expect(page.locator('#pet-actions button')).toHaveCount(9)
+  await page.click('#pet-running')
+  await expect(page.locator('#pet-running')).toHaveAttribute('aria-pressed', 'true')
+  const pet = unzipSync(await exportFile(page, '#pet-save', info.outputPath('ziggy.zip')))
+  const manifest = JSON.parse(
+    new TextDecoder().decode(pet[Object.keys(pet).find(k => k.endsWith('/pet.json'))])
+  )
+  expect(manifest.displayName).toBe('Ziggy')
+  expect(Buffer.from(pet[manifest.id + '/' + manifest.spritesheetPath]).toString('ascii', 8, 16)).toBe(
+    'WEBPVP8L'
+  )
+  await page.click('#pet-back')
   const html = info.outputPath('toy.html')
   await exportFile(page, '#offline', html)
   await page.context().setOffline(true)

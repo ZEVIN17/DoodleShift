@@ -54,6 +54,12 @@
 
 [纸飞机](https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/mail-zh.png)和[双人合照](https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/duet-zh.png)也能读回画室。记得发 PNG 原图，截图会丢掉笔迹。原图可能带有名字、画作和留言，分享前看一眼。
 
+## 把它带去 Codex
+
+Agent 卡住了，它跟着冒汗。活儿干完了，它就举起一张打了绿勾的小纸条。
+
+点 **让它活过来 → 带它回家 → Agent 宠物**，试试它的九个动作，再点「**下载宠物包**」。解压后，把含 `pet.json` 和 `spritesheet.webp` 的整个文件夹放进 `~/.codex/pets/`。在 Codex 里刷新宠物列表，选中你画的那只即可。[查看安装图解](docs/PETS.zh-CN.md)
+
 ## 给开发者
 
 画室在浏览器里运行。程序沿着墨迹找地方安放眼睛和脚。同一只搭子也能去你的网站送货，或在[终端测试通过](docs/TERMINAL.zh-CN.md)时给你庆祝。

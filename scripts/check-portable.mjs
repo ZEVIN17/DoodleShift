@@ -157,8 +157,16 @@ for (const engine of process.argv.includes('--webkit') ? [chromium, webkit] : [c
     await page.click('[data-item=toast]')
     await page.waitForFunction(() => document.querySelector('.counter').textContent === '1 delivered')
     await page.click('#share')
-    const gif = await down('#gif', '-clip.gif')
-    assert.equal((await readFile(gif)).subarray(0, 6).toString(), 'GIF89a')
+    await page.click('#agent-pet')
+    const pet = unzipSync(await readFile(await down('#pet-save', '-pet.zip')))
+    const key = Object.keys(pet).find(f => f.endsWith('/pet.json'))
+    const spec = JSON.parse(new TextDecoder().decode(pet[key]))
+    assert.equal(spec.displayName, 'Pip')
+    assert.equal(
+      Buffer.from(pet[spec.id + '/' + spec.spritesheetPath]).toString('ascii', 8, 16),
+      'WEBPVP8L'
+    )
+    await page.click('#pet-back')
     const offline = await down('#save-desk', '-desk.html')
     const file = await down('#offline', '-toy.html')
     await page.goto(pathToFileURL(resolve(offline)).href)
@@ -178,7 +186,7 @@ for (const engine of process.argv.includes('--webkit') ? [chromium, webkit] : [c
     console.log(
       id,
       browser.version(),
-      'passed offline studio, pond, daily challenge, recast, encore file, both main films with captions, examples, library, kit, photo booth, letter, popup, cart, GIF, personal desk and toy'
+      'passed offline studio, pond, daily challenge, recast, encore file, both main films with captions, examples, library, kit, photo booth, letter, popup, cart, agent pet, personal desk and toy'
     )
   } finally {
     await browser.close()

@@ -54,6 +54,12 @@ Save [Ziggy’s original PNG](https://raw.githubusercontent.com/ZEVIN17/DoodleSh
 
 The [letter](https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/mail.png) and [photo](https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/duet.png) work too. Keep the original files. Screenshots lose the ink, and shared PNGs can carry names, drawings and notes.
 
+## Take your doodle to Codex
+
+When your agent gets stuck, your doodle breaks a sweat. When the work is ready, up goes the little green check.
+
+Pick **Bring to life → Take home → Agent pet**. Preview nine actions, then **Download ZIP**. Unzip and move the folder containing `pet.json` and `spritesheet.webp` into `~/.codex/pets/`. Refresh the pets in Codex and pick your drawing. [Setup for macOS, Windows and Linux](docs/PETS.md)
+
 ## For developers
 
 The studio runs in the browser. A tiny rig finds room for eyes and feet in your strokes. The same actor can deliver a real order on your site or celebrate when [your tests pass](docs/TERMINAL.md).

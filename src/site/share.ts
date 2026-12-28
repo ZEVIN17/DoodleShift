@@ -1,3 +1,4 @@
+import { icon } from './icons'
 import { getDesk } from './depart'
 import { current } from './crew'
 import { assets } from './assets'
@@ -163,14 +164,14 @@ export function takeHome(profile: Member, job: Job) {
   link.hash = ticket(profile, profile)
   const disk = location.protocol === 'file:'
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(link.hostname)
-  const d = open(
+  open(
     t('Take me home!', '带我回家！'),
     `
   <canvas id="badge"></canvas>
   <p class="id-tip">${t('This PNG saves my name, strokes and stamps. Tap the ID or face in My crew to bring me back.', '员工证原图保存名字、笔迹和纪念章。点右上角的头像或证件图标，把我带回来。')}</p>
   <div class="save-grid">
     ${button('card', t('Save ID card', '保存员工证'), 'id', '', 'key primary')}
-    ${button('gif', t('My GIF', '专属动图'), 'watch', '', 'key')}
+    ${button('agent-pet', t('Agent pet', 'Agent 宠物'), 'paw', '', 'key')}
     ${disk ? button('link', t('Copy HTML', '复制 HTML'), 'copy', '', 'key') : button('link', t('Copy link', '复制链接'), 'link', '', 'key')}
     ${button('save-desk', t('Offline desk', '离线小窗'), 'clock', '', 'key')}
   </div>
@@ -182,32 +183,7 @@ export function takeHome(profile: Member, job: Job) {
   )
   const canvas = $<HTMLCanvasElement>('#badge')
   badge(canvas, profile, job, Number(profile.boss))
-  const controller = new AbortController()
-  d.addEventListener('close', () => controller.abort(), { once: true })
-  const gif = $<HTMLButtonElement>('#gif')
-  gif.onclick = async () => {
-    gif.disabled = true
-    const message = $('#feedback')
-    const progress = (percent: number) => {
-      message.textContent = t('Drawing the next frame… ', '正在画下一帧… ') + percent + '%'
-    }
-    try {
-      progress(0)
-      const { makeLoop } = await import('./loop')
-      const blob = await makeLoop(profile, progress, controller.signal, job)
-      controller.signal.throwIfAborted()
-      saveFile(blob, 'doodleshift.gif')
-      message.textContent = t('Six seconds of mischief. On repeat.', '六秒钟的调皮，循环播放。')
-    } catch {
-      if (!controller.signal.aborted)
-        message.textContent = t(
-          'Couldn’t make this GIF. Try the ID card.',
-          '动图生成失败，请试试员工证。'
-        )
-    } finally {
-      gif.disabled = false
-    }
-  }
+  $('#agent-pet').onclick = () => void petExport(profile, job)
   $('#card').onclick = () => {
     void cardFile(canvas, profile)
       .then(file => {
@@ -228,7 +204,6 @@ export function takeHome(profile: Member, job: Job) {
     void copy(link.href)
   }
   $('#code').onclick = () => {
-    controller.abort()
     embed(profile, job)
   }
   $('#save-desk').onclick = () =>
@@ -252,6 +227,119 @@ export function takeHome(profile: Member, job: Job) {
     } catch {
       if ($('#feedback'))
         mark(t('Couldn’t load the script. Try saving the ID.', '脚本没找到，试试保存员工证。'))
+    }
+  }
+}
+
+async function petExport(profile: Member, job: Job) {
+  const d = open(
+    t('Your Codex pet', '带我去 Codex'),
+    `<div class="pet-scene">
+  <canvas id="pet-frame" width="192" height="208" aria-hidden="true"></canvas>
+  <bdi id="pet-name"></bdi>
+  <button id="pet-play" hidden></button>
+  <span id="pet-progress" role="status">${t('Drawing…', '正在画…')}</span>
+  </div>
+  <div id="pet-actions" role="group" aria-label="${t('Preview an action', '预览动作')}"></div>
+  <p class="pet-tip">${t('Unzip and move the folder with <b>pet.json</b> to <code>~/.codex/pets/</code>. Refresh pets in Codex and pick your doodle.', '解压后，把含 <b>pet.json</b> 的整个文件夹放进 <code>~/.codex/pets/</code>。在 Codex 里刷新宠物列表，再选我。')}</p>
+  <div class="row">${button('pet-back', t('Back', '返回'), 'back', '', 'key')}${button('pet-save', t('Download ZIP', '下载宠物包'), 'down', '', 'key primary')}</div>
+  <div id="feedback" role="status"></div>`,
+    'pet-export'
+  )
+  const controller = new AbortController()
+  const { signal } = controller
+  const back = $<HTMLButtonElement>('#pet-back')
+  const save = $<HTMLButtonElement>('#pet-save')
+  const progress = $('#pet-progress')
+  const play = $<HTMLButtonElement>('#pet-play')
+  const buttons = $('#pet-actions')
+  const frame = $<HTMLCanvasElement>('#pet-frame')
+  save.disabled = true
+  d.addEventListener('close', () => controller.abort(), { signal, once: true })
+  back.onclick = () => {
+    controller.abort()
+    takeHome(profile, job)
+    $('#agent-pet').focus()
+  }
+  try {
+    const { buildPet, tracks, duration, width, height } = await import('./agent-pet')
+    signal.throwIfAborted()
+    const { atlas, name, id, zip } = await buildPet(profile, signal, n => {
+      progress.textContent = t('Drawing… ', '正在画… ') + n + '%'
+    })
+    signal.throwIfAborted()
+    if (!d.open || !save.isConnected) {
+      atlas.width = 0
+      return
+    }
+    $('#pet-name').textContent = name
+    const c = frame.getContext('2d')!
+    let row = 3,
+      index = 0,
+      timer = 0,
+      paused = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const draw = () => {
+      clearTimeout(timer)
+      c.clearRect(0, 0, width, height)
+      c.drawImage(atlas, index * width, row * height, width, height, 0, 0, width, height)
+      if (!paused && !document.hidden)
+        timer = window.setTimeout(
+          () => {
+            index = (index + 1) % tracks[row][1]
+            draw()
+          },
+          duration(row, index)
+        )
+    }
+    function toggle() {
+      const label = paused ? t('Play', '播放') : t('Pause', '暂停')
+      play.innerHTML = icon(paused ? 'watch' : 'pause', 17)
+      play.setAttribute('aria-label', label)
+      play.title = label
+      draw()
+    }
+    play.onclick = () => {
+      paused = !paused
+      toggle()
+    }
+    const actions = tracks.map(([action, , , , en, cn], r) => {
+      const btn = document.createElement('button')
+      btn.id = 'pet-' + action
+      btn.textContent = t(en, cn)
+      btn.setAttribute('aria-pressed', String(row === r))
+      btn.onclick = () => {
+        actions[row].setAttribute('aria-pressed', 'false')
+        row = r
+        btn.setAttribute('aria-pressed', 'true')
+        index = paused ? Math.floor(tracks[row][1] / 2) : 0
+        draw()
+      }
+      buttons.append(btn)
+      return btn
+    })
+    progress.hidden = true
+    play.hidden = false
+    signal.addEventListener(
+      'abort',
+      () => {
+        clearTimeout(timer)
+        atlas.width = 0
+      },
+      { once: true }
+    )
+    document.addEventListener('visibilitychange', draw, { signal })
+    save.disabled = false
+    save.onclick = () => {
+      saveFile(zip, id + '.zip')
+      mark(t('Ready! Open README.txt in the ZIP for setup.', '打包好啦！安装步骤在包里的 README.txt。'))
+    }
+    toggle()
+  } catch {
+    if (!signal.aborted) {
+      progress.textContent = t(
+        'Couldn’t pack this pet. Go back and try again.',
+        '没能打包，请返回重试。'
+      )
     }
   }
 }

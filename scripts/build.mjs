@@ -33,6 +33,11 @@ const extras = [
 const notices = await Promise.all(
   extras.map(async ([name, path]) => name + '\n' + (await readFile('node_modules/' + path, 'utf8')))
 )
+// The published ts-webp package declares MIT without a separate license file.
+notices.push(
+  '@stacksjs/ts-webp · MIT · Chris Breuer and contributors\nhttps://github.com/stacksjs/ts-webp\n\n' +
+    own.slice(own.indexOf('Permission is hereby granted'))
+)
 await writeFile(
   'public/NOTICES.txt',
   [own, ...license, ...notices].join('\n\n').replace(/[ \t]+$/gm, '')

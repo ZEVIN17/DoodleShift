@@ -1,4 +1,5 @@
 const icons = {
+  paw: '<ellipse cx="5" cy="9.1" rx="2" ry="2.9" transform="rotate(-22 5 9)"/><ellipse cx="10" cy="5.5" rx="1.9" ry="2.8"/><ellipse cx="16" cy="6.1" rx="1.9" ry="2.8" transform="rotate(18 16 6)"/><ellipse cx="20" cy="11" rx="1.8" ry="2.6" transform="rotate(30 20 11)"/><path d="M5 18c.2-2 4-7 7-7s6.5 5 6.5 7c0 4.5-4.5 2.6-6.7 2.6S4.6 22.7 5 18Z" fill="#fffef9"/>',
   ticket: '<path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM15 5v14M9 9v6m-3-3h6"/>',
   fish: '<path d="M7 12C11 3 19 6 22 12c-3 6-11 9-15 0Zm0 0L2 7v10zM17 11h.1M12 6l-1-3 5 2M6 21h9"/>',
   star: '<path d="m12 2 3.1 6.2 6.9 1-5 5 1.2 6.8-6.2-3.2L5.8 21 7 14 2 9.2l6.9-1Z"/>',
