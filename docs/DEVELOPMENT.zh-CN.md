@@ -4,7 +4,8 @@
 
 ## 从哪里开始
 
-- **离线体验。** 解压[项目包](https://github.com/ZEVIN17/DoodleShift/archive/refs/heads/main.zip)，双击 `DoodleShift.html`，保留同目录下的 `public/media/` 以便播放 1080p 原片。修改源码后运行 `npm run build` 可刷新入口和 `dist/`，运行 `npm run check:portable -- --repo` 可在 Chrome 离线验收。
+- **离线体验。** [下载离线画室](https://github.com/ZEVIN17/DoodleShift/releases/latest/download/DoodleShift.zip)并解压，双击 `DoodleShift.html`。单文件内嵌两支 720p 主片。
+- **运行源码版。** 解压[源码包](https://github.com/ZEVIN17/DoodleShift/archive/refs/heads/main.zip)，双击 `DoodleShift.html`，保留同目录下的 `public/media/` 以便播放 1080p 原片。修改源码后运行 `npm run build` 可刷新入口和 `dist/`，运行 `npm run check:portable -- --repo` 可在 Chrome 离线验收。
 
 - **想把自己画的角色放进网站。** 用浏览器直接打开仓库里的[两个示例](../public/examples/index.html)，读入员工证，保存喜欢的示例 HTML。把 `public/lib/doodleshift.js` 复制到它旁边即可运行。
 - **想改画室或动画。** 准备 Node.js 22.12 或更高版本和 npm。在仓库根目录依次运行下面两条命令，安装锁定版本的依赖，然后打开[本机画室](http://127.0.0.1:4271/?lang=zh)。
@@ -15,6 +16,12 @@ npm run dev
 ```
 
 开发中的画室直接读取 TypeScript 源码。[独立示例](http://127.0.0.1:4271/examples/index.html?lang=zh)和用户下载的文件则使用 `public/lib/` 里的构建产物。启动开发服务时会生成一遍。如果服务已在运行，改过动画引擎、组件、小窗或终端脚本后，请再跑一次 `npm run component`，然后重开示例或重新下载。
+
+## 发布离线画室
+
+`npm run portable` 生成 `release/DoodleShift.zip`。运行 `npm run check:portable`，即可在 Chrome 里断网验证。将类似 [v2.3.0.md](../.github/releases/v2.3.0.md) 的双语版本说明合入本仓库 `main` 分支，会触发[发布流程](../.github/workflows/release.yml)。文件名中的版本号须与 `package.json` 一致，前缀用 `v`。更新离线包时请使用新版本号，已有版本会保留。
+
+ZIP 中只有一个 `DoodleShift.html`。发布流程比对解压文件与构建产物，断网试玩通过后上传 ZIP，并在版本说明里附上 SHA-256 校验值。两份主页都用 `DoodleShift.zip` 作为固定下载文件名。
 
 ## 更新在线画室
 

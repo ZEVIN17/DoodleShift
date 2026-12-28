@@ -1,4 +1,13 @@
-# Release checks for 2.2
+# Release checks for 2.3
+
+[简体中文](TESTS.zh-CN.md) · [Download v2.3.0](https://github.com/ZEVIN17/DoodleShift/releases/download/v2.3.0/DoodleShift.zip) · [Release notes and SHA-256](https://github.com/ZEVIN17/DoodleShift/releases/tag/v2.3.0)
+
+- **Release download.** Both homepages link to the same ZIP. We downloaded it from the public link, checked the SHA-256 digest and extracted a single `DoodleShift.html`. Chrome 159 and Playwright WebKit 27.2 ran the studio offline, including the two captioned 720p films, the focus window, lunch draw, recasting, Codex pet export and developer kit.
+- **Live studio.** All 67 public files checked against the Pages build matched. A 30-second focus session ended with a portrait. Both 1080p films played with the correct captions. The two localized pages also exported a pet and opened the job shortcuts.
+- **Films.** The sun and wordmark stay visible across all 3,360 frames of the two [main films](../film/release-check.json). Their audio tracks match the previous cut.
+- **Scope.** Phone layouts used simulated viewports. We did not test on physical phones.
+
+## Archived checks for 2.2
 
 [简体中文](TESTS.zh-CN.md) · [Movies](../film/README.md) · [Decode and playback report](../film/release-check.json)
 

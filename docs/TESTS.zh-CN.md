@@ -1,4 +1,13 @@
-# 2.2 本地验收
+# 2.3 发布验收
+
+[English](TESTS.md) · [下载 v2.3.0](https://github.com/ZEVIN17/DoodleShift/releases/download/v2.3.0/DoodleShift.zip) · [版本说明与 SHA-256](https://github.com/ZEVIN17/DoodleShift/releases/tag/v2.3.0)
+
+- **离线下载。** 从中英文主页共用的公开链接取回 ZIP，核对 SHA-256，解压后只有一个 `DoodleShift.html`。Chrome 159 和 Playwright WebKit 27.2 在断网状态下通过测试，覆盖两支 720p 主片与字幕、专注小窗、钓答案、接戏、Codex 宠物导出和开发者工具包。
+- **在线画室。** 逐一比对 GitHub Pages 上的 67 个公开文件，均与本地构建一致。30 秒专注结束后收到画像。两支 1080p 影片都能播放并显示对应字幕。中英文入口均通过宠物导出和工作快捷入口测试。
+- **主片。** 两支[横屏主片](../film/release-check.json)合计 3,360 帧，每帧左上角都能看到小太阳与 DoodleShift 字标。音轨与前版一致。
+- **设备。** 手机布局使用模拟视口，尚未做真机测试。
+
+## 2.2 本地验收归档
 
 [English](TESTS.md) · [成片](../film/README.zh-CN.md) · [解码与回放记录](../film/release-check.json)
 

@@ -4,7 +4,8 @@
 
 ## Choose a starting point
 
-- **Play offline.** Extract the [project ZIP](https://github.com/ZEVIN17/DoodleShift/archive/refs/heads/main.zip) and double-click `DoodleShift.html`. Keep `public/media/` beside it for the 1080p films. Run `npm run build` after source changes to refresh this entry and `dist/`. Use `npm run check:portable -- --repo` to test the source ZIP edition in Chrome.
+- **Play offline.** [Download the portable studio](https://github.com/ZEVIN17/DoodleShift/releases/latest/download/DoodleShift.zip), unzip it and open `DoodleShift.html`. The single file includes both films at 720p.
+- **Run the source edition.** Extract the [project ZIP](https://github.com/ZEVIN17/DoodleShift/archive/refs/heads/main.zip) and double-click `DoodleShift.html`. Keep `public/media/` beside it for the 1080p films. Run `npm run build` after source changes to refresh this entry and `dist/`. Use `npm run check:portable -- --repo` to test the source ZIP edition in Chrome.
 
 - **Build something with your own drawing.** Open [the two examples](../public/examples/index.html) from a clone, import an ID and save the HTML. Copy `public/lib/doodleshift.js` beside it. This path needs only a browser.
 - **Change the studio or the animation.** Use Node.js 22.12 or newer and npm. Run the following commands from the repository root. They install locked dependencies and serve the studio on [127.0.0.1:4271](http://127.0.0.1:4271/?lang=en).
@@ -15,6 +16,12 @@ npm run dev
 ```
 
 The studio imports TypeScript source. Downloads and [the examples](http://127.0.0.1:4271/examples/index.html?lang=en) use files generated in `public/lib/`. The dev command refreshes them at startup. If you edit the engine, component, companion or terminal helper while the server is running, run `npm run component` and reopen the example or download a fresh copy.
+
+## Publish the offline studio
+
+`npm run portable` builds `release/DoodleShift.zip`. Run `npm run check:portable` to try its HTML offline in Chrome. The [release workflow](../.github/workflows/release.yml) publishes when a versioned note such as [v2.3.0.md](../.github/releases/v2.3.0.md) reaches `main` in this repository. The filename must match the version in `package.json` with a `v` prefix. Use a new version for a new build. The workflow leaves existing releases intact.
+
+The ZIP contains only `DoodleShift.html`. The workflow compares the extracted file to the build, tests the studio offline, then uploads the ZIP and includes its SHA-256 checksum in the bilingual release notes. Keep the asset name `DoodleShift.zip` so the download links on both homepages keep working.
 
 ## Update the live studio
 
