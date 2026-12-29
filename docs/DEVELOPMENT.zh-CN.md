@@ -99,7 +99,7 @@ ZIP 中只有一个 `DoodleShift.html`。发布流程比对解压文件与构建
 | `npm run soak -- 1200` | 在 4276 端口持续运行独立示例 20 分钟，需先构建。 |
 | `npm run capture` | 用 4275 端口实拍中英文画室、小窗、画像和终端，顺便刷新下载示例。两个计时器按真实时间运行。 |
 | `npm run art` 与 `npm run readme` | 前者刷新静态宣传图，后者检查两种语言的 README 布局与链接。 |
-| `npm run film` 与 `npm run film:review` | 渲染并检查双语主片、封面与字幕。用 `npm run film:readme` 生成首页动图。详见[影片工程](../film/README.zh-CN.md)。 |
+| `npm run film:review` 与 `npm run film:readme` | 检查两支配音主片及字幕，重新生成首页动图。早期动画可单独渲染，详见[影片工程](../film/README.zh-CN.md)。 |
 
 Chrome 测试、宣传图和浏览器诊断需要安装 Google Chrome。还想测 WebKit 时，可在同一个 POSIX 终端会话执行下面的命令，把 Playwright 浏览器留在本项目内。
 

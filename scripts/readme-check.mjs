@@ -1,6 +1,6 @@
 import { marked } from 'marked'
 import sharp from 'sharp'
-import { url, cuts } from '../film/timing.mjs'
+import { url, cuts } from '../film/masters.mjs'
 import { chromium } from '@playwright/test'
 import { readFile, access, mkdir, writeFile, copyFile, readdir } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'

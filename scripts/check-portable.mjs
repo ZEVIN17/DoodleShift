@@ -45,6 +45,10 @@ for (const engine of process.argv.includes('--webkit') ? [chromium, webkit] : [c
     for (const lang of ['en', 'zh']) {
       if (lang === 'zh') await page.click('#language')
       await page.click('#trailer')
+      assert.equal(
+        await page.getAttribute('.cinema .repo', 'href'),
+        'https://github.com/ZEVIN17/DoodleShift'
+      )
       for (const pick of [lang, lang === 'zh' ? 'en' : 'zh']) {
         if (pick !== lang) await page.click('#film-' + pick)
         assert.equal(await page.getAttribute('#film-' + pick, 'aria-pressed'), 'true')
@@ -70,13 +74,15 @@ for (const engine of process.argv.includes('--webkit') ? [chromium, webkit] : [c
             v.videoHeight,
             Math.round(v.duration),
             v.textTracks[0].language.slice(0, 2),
-            v.textTracks[0].cues[v.textTracks[0].cues.length - 1].text.split(/\n| · /).at(-1),
+            v.textTracks[0].cues.length,
+            v.textTracks[0].cues[v.textTracks[0].cues.length - 1].text,
           ])
         assert.deepEqual(media, [
           ...(repo ? [1920, 1080] : [1280, 720]),
-          56,
+          43,
           pick,
-          'https://github.com/ZEVIN17/DoodleShift',
+          pick === 'zh' ? 17 : 18,
+          pick === 'zh' ? '你想让它干点啥？' : 'What would you get yours to do?',
         ])
       }
       await page.click('#close')

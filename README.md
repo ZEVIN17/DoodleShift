@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <strong>I drew a buddy. Thirty seconds later, it drew me as a slice of toast.</strong><br>
+  <strong>I drew a desktop pet. It drew me as a cup of coffee.</strong><br>
   Turn a scribble into a focus buddy, a lunch picker or the star of a five-second movie.
 </p>
 
@@ -21,8 +21,8 @@
 </p>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer.mp4"><img width="672" src="docs/media/trailer.webp" alt="I draw Pip. Pip paints my portrait, catches beef noodles for lunch and stars in a tiny movie. Open the English film with sound."></a><br>
-  <strong>↓ 56s MP4 with sound</strong> · <a href="https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer.mp4">English</a> · <a href="https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer-zh.mp4">中文</a> · <a href="film/README.md">Captions</a>
+  <a href="https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer.mp4"><img width="672" src="docs/media/trailer.webp" alt="I draw a desktop pet. It picks beef noodles for lunch, draws me as a coffee cup and fakes a nap in a reply GIF. Watch in English with sound."></a><br>
+  <strong>↓ 43s MP4 with narration</strong> · <a href="https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer.mp4">English</a> · <a href="https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer-zh.mp4">中文</a> · <a href="film/README.md">Captions</a>
 </p>
 
 ## Your first shift
@@ -37,7 +37,7 @@ Want to change the code? [Get the source ZIP](https://github.com/ZEVIN17/DoodleS
   <img width="810" src="docs/media/trio.png" alt="Pip at the easel, on the pond and under the stage lights.">
 </p>
 
-**Focus buddy**　I set a 30-second timer and closed the studio. Pip stayed in the little window. I typed. Pip sketched. Apparently I have a crust and wear headphones.
+**Focus buddy**　I set a 30-second timer and closed the studio. Pip stayed in the little window. I typed. Pip sketched. Apparently I’m a coffee cup with headphones.
 
 **Decision pond**　What’s for lunch? I wrote a menu, one dish per line, and let Pip fish for it. Beef noodles it is.
 

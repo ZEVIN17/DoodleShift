@@ -1,6 +1,6 @@
 # 画纸上的三种玩法和新工作
 
-[English](JOBS.md) · [中文画室](../README.zh-CN.md) · [看 56 秒主片](../public/media/trailer-zh.mp4)
+[English](JOBS.md) · [中文画室](../README.zh-CN.md) · [看 43 秒主片](../public/media/trailer-zh.mp4)
 
 打开[在线画室](https://zevin17.github.io/DoodleShift/zh.html)，点「让它活过来」。画纸下方可以直接打开专注搭子、钓答案和口袋片场。专注搭子单独开窗，选 30 秒可以很快看到它给你的画像。关闭鱼塘或片场即可回画室。两处的草稿会保留到刷新或换画。
 

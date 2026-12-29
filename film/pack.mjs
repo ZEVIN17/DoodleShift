@@ -3,7 +3,7 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises'
 import { strict as assert } from 'node:assert'
 import { zipSync } from 'fflate'
-import { movies, cuts, url, cuesFor } from './timing.mjs'
+import { movies, cuts, url, cuesFor } from './masters.mjs'
 
 const dir = 'release/DoodleShift-films'
 const files = {},

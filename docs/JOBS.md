@@ -1,6 +1,6 @@
 # Three jobs on the paper and more to explore
 
-[简体中文](JOBS.zh-CN.md) · [Studio](../README.md) · [56-second film](../public/media/trailer.mp4)
+[简体中文](JOBS.zh-CN.md) · [Studio](../README.md) · [43-second film](../public/media/trailer.mp4)
 
 [Play online](https://zevin17.github.io/DoodleShift/en.html) and choose **Bring to life**. Pick Focus buddy, Decision pond or Pocket stage directly on the paper. Try the 30-second session in the separate focus window. Close the pond or stage to return to the drawing. The drafts stay until you reload or change drawings.
 

@@ -22,7 +22,7 @@ export function open(title: string, body: string, style: string) {
 }
 export function film() {
   const d = open(
-    t('Main film · 56s', '主宣传片 · 56 秒'),
+    t('Main film · 43s', '主宣传片 · 43 秒'),
     `<div class="format"><div role="group" aria-label="${t('Film language', '影片语言')}">
       <button id="film-en" lang="en">English</button>
       <button id="film-zh" lang="zh-CN">简体中文</button>

@@ -16,7 +16,8 @@ const bonus = process.argv[2] === 'jobs'
 if (bonus) process.argv.splice(2, 1)
 const cuts = bonus ? strips : originals
 const tmp = '.lab/v4/film'
-const dest = process.env.FILM_STAGE === '1' ? tmp + '/out' : 'public/media'
+// Keep the original cut available for study without replacing the narrated masters.
+const dest = bonus && process.env.FILM_STAGE !== '1' ? 'public/media' : tmp + '/out'
 for (const path of [tmp, dest]) mkdirSync(path, { recursive: true })
 const [action = 'all', ...args] = process.argv.slice(2)
 const proof = action === 'proof'

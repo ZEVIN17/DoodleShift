@@ -1,15 +1,23 @@
-# 2.3 发布验收
+# 2.3.1 主片验收
+
+[English](TESTS.md) · [双语主片](../film/README.zh-CN.md) · [回放报告](../film/release-check.json)
+
+两支主片各 43 秒、1,290 帧。英文 18 条字幕，中文 17 条。播放检查覆盖每句字幕和两版片尾，共 37 个采样点。第 29 到 31 秒，镜头在群聊的输入框上停留，光标闪烁。
+
+Chrome 和 WebKit 都已验证第 23 秒暂停换语言后进度不变，并在断网状态下播放了源码包的 1080p 主片和单文件版的 720p 主片。
+
+## 2.3.0 发布验收归档
 
 [English](TESTS.md) · [下载 v2.3.0](https://github.com/ZEVIN17/DoodleShift/releases/download/v2.3.0/DoodleShift.zip) · [版本说明与 SHA-256](https://github.com/ZEVIN17/DoodleShift/releases/tag/v2.3.0)
 
 - **离线下载。** 从中英文主页共用的公开链接取回 ZIP，核对 SHA-256，解压后只有一个 `DoodleShift.html`。Chrome 159 和 Playwright WebKit 27.2 在断网状态下通过测试，覆盖两支 720p 主片与字幕、专注小窗、钓答案、接戏、Codex 宠物导出和开发者工具包。
 - **在线画室。** 逐一比对 GitHub Pages 上的 67 个公开文件，均与本地构建一致。30 秒专注结束后收到画像。两支 1080p 影片都能播放并显示对应字幕。中英文入口均通过宠物导出和工作快捷入口测试。
-- **主片。** 两支[横屏主片](../film/release-check.json)合计 3,360 帧，每帧左上角都能看到小太阳与 DoodleShift 字标。音轨与前版一致。
+- **主片。** 两支[横屏主片](https://github.com/ZEVIN17/DoodleShift/blob/v2.3.0/film/release-check.json)合计 3,360 帧，每帧左上角都能看到小太阳与 DoodleShift 字标。音轨与前版一致。
 - **设备。** 手机布局使用模拟视口，尚未做真机测试。
 
 ## 2.2 本地验收归档
 
-[English](TESTS.md) · [成片](../film/README.zh-CN.md) · [解码与回放记录](../film/release-check.json)
+[English](TESTS.md) · [成片](../film/README.zh-CN.md) · [解码与回放记录](https://github.com/ZEVIN17/DoodleShift/blob/v2.3.0/film/release-check.json)
 
 2026 年 12 月 28 日在 Apple 芯片 Mac 上使用 Chrome 159、Playwright WebKit 27.2 和 Node.js 25.2.1 验证。
 
@@ -20,7 +28,7 @@
 | `npm run build && npx playwright test` | Chrome 和 WebKit 各验证了两版主片，在第 23 秒暂停并切换语言，保留进度并读到对应字幕。 |
 | `npm run check:jobs` | 2 种语言、2 个引擎、20 个尺寸、8 种状态。640 组都在两像素溢出容差内。 |
 | `npm run check:portable -- --repo --webkit` | Chrome 和 WebKit 离线打开项目根目录画室，播放两版 1080p 主片，验证字幕、离线小窗、接戏、购物车和终端包。 |
-| [主片回看](../film/release-check.json) | 双语合计 3,360 帧、52 条字幕、54 个采样点。未检出黑帧、长静帧或本机播放掉帧。 |
+| [主片回看](https://github.com/ZEVIN17/DoodleShift/blob/v2.3.0/film/release-check.json) | 双语合计 3,360 帧、52 条字幕、54 个采样点。未检出黑帧、长静帧或本机播放掉帧。 |
 
 小屏使用模拟视口，未在实体手机、社交平台转码或线上部署环境验证。
 

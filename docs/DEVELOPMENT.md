@@ -99,7 +99,7 @@ The [photo packer](../src/site/packer.ts) accepts JPEG, PNG and WebP up to 12 Mi
 | `npm run soak -- 1200` | Run the built example for 20 minutes on port 4276. Build first. |
 | `npm run capture` | Refresh the bilingual studio, working desk, portrait and terminal screenshots plus the demo downloads. Runs both timers in real time on port 4275. |
 | `npm run art` and `npm run readme` | Refresh still artwork and check the two README layouts and links, respectively. |
-| `npm run film` and `npm run film:review` | Render both languages, covers and captions. Use `npm run film:readme` for the silent loops. Then inspect the encoded cuts. See [film notes](../film/README.md). |
+| `npm run film:review` and `npm run film:readme` | Check both narrated films and captions, then regenerate the README previews. The earlier animation can be rendered separately. See [film notes](../film/README.md). |
 
 Install Google Chrome for the Chrome suite, artwork and browser diagnostics. To keep an optional Playwright WebKit install inside the project in a POSIX shell, run the following in the same session.
 

@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <strong>我画了个搭子。30 秒后，它把我画成了吐司。</strong><br>
+  <strong>我画了只桌宠。它把我画成了一杯咖啡。</strong><br>
   随手涂两笔，就有一只小家伙陪你赶稿、帮你钓午饭，还能主演一部五秒小电影。
 </p>
 
@@ -21,8 +21,8 @@
 </p>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer-zh.mp4"><img width="672" src="docs/media/trailer-zh.webp" alt="我画出 Pip，它给我画像，钓上一碗牛肉面，还演了部小电影。点开中文有声主片。"></a><br>
-  <strong>↓ 下载 56 秒有声主片</strong> · <a href="https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer-zh.mp4">中文</a> · <a href="https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer.mp4">English</a> · <a href="film/README.zh-CN.md">字幕与封面</a>
+  <a href="https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer-zh.mp4"><img width="672" src="docs/media/trailer-zh.webp" alt="我画的桌宠替我钓了一碗牛肉面，把我画成咖啡杯，还帮我演了张装睡的动图。点开听中文旁白。"></a><br>
+  <strong>↓ 下载 43 秒配音主片</strong> · <a href="https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer-zh.mp4">中文</a> · <a href="https://raw.githubusercontent.com/ZEVIN17/DoodleShift/main/public/media/trailer.mp4">English</a> · <a href="film/README.zh-CN.md">字幕与封面</a>
 </p>
 
 ## 第一次上班
@@ -37,7 +37,7 @@
   <img width="810" src="docs/media/trio-zh.png" alt="专注搭子、钓答案和口袋片场。">
 </p>
 
-**专注搭子**　我定了 30 秒，关掉画室。它还在小窗里埋头画。我敲键盘，它画我。时间一到，画板翻过来。好家伙，吐司还戴着我的耳机。
+**专注搭子**　我定了 30 秒，关掉画室。它还在小窗里埋头画。我敲键盘，它画我。时间一到，画板翻过来。好家伙，咖啡杯还戴着我的耳机。
 
 **钓答案**　中午吃什么呢 → 我写了份菜单 → 我让它来钓 → 好，今天就吃这个。牛肉面！
 

@@ -7,12 +7,13 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { strict as assert } from 'node:assert'
 import ffmpeg from '@ffmpeg-installer/ffmpeg'
 import ffprobe from '@ffprobe-installer/ffprobe'
-import { cuts, movies, cuesFor, url } from './timing.mjs'
+const staged = process.env.FILM_STAGE === '1'
+const { cuts, movies, cuesFor, url } = await import(staged ? './timing.mjs' : './masters.mjs')
 
 process.chdir(fileURLToPath(new URL('..', import.meta.url)))
 const tmp = '.lab/v4/film'
 mkdirSync(tmp, { recursive: true })
-const media = process.env.FILM_STAGE === '1' ? tmp + '/out' : 'public/media'
+const media = staged ? tmp + '/out' : 'public/media'
 const request = process.argv.slice(2)
 const films = request.length ? request : movies
 assert.ok(
@@ -45,8 +46,15 @@ function inspect(name) {
   const audio = streams.find(s => s.codec_type === 'audio')
   assert.equal(format.tags.title, cut.name)
   assert.equal(format.tags.comment, url)
-  assert.equal(format.tags.description, cut.tagline)
-  assert.ok(cut.cues.at(-1)[cut.lang === 'zh' ? 3 : 2].endsWith(url))
+  const zh = cut.lang === 'zh'
+  const last = cut.cues.at(-1)[zh ? 3 : 2]
+  if (staged) {
+    assert.equal(format.tags.description, cut.tagline)
+    assert.ok(last.endsWith(url))
+  } else {
+    assert.equal(cut.cues.length, zh ? 17 : 18)
+    assert.equal(last, zh ? '你想让它干点啥？' : 'What would you get yours to do?')
+  }
   assert.deepEqual(
     [
       video.width,
@@ -54,7 +62,7 @@ function inspect(name) {
       video.r_frame_rate,
       video.codec_name,
       video.pix_fmt,
-      video.tags.language,
+      (staged ? video : audio).tags.language,
       +video.nb_frames,
     ],
     [
@@ -101,7 +109,9 @@ function inspect(name) {
   const loudness = Number(summary.match(/I:\s*(-?[\d.]+) LUFS/)?.[1])
   const peak = Number(summary.match(/Peak:\s*(-?[\d.]+) dBFS/)?.[1])
   const blackFrames = (log.match(/pblack:/g) || []).length
-  const holds = (log.match(/lavfi.freezedetect.freeze_start:/g) || []).length
+  const starts = [...log.matchAll(/lavfi\.freezedetect\.freeze_start: ([\d.]+)/g)]
+  const ends = [...log.matchAll(/lavfi\.freezedetect\.freeze_end: ([\d.]+)/g)]
+  const holds = starts.map((m, i) => [+m[1], ends[i] ? +ends[i][1] : +format.duration])
   assert.ok(Number.isFinite(loudness) && Number.isFinite(peak) && peak < 0, 'Audio peak or loudness')
   return {
     name,
@@ -309,6 +319,12 @@ if (!request.length || movies.every(n => films.includes(n))) {
 }
 
 writeFileSync(tmp + '/readback.json', JSON.stringify(report, null, 2) + '\n')
-if (report.movies.some(x => x.blackFrames || x.holds)) {
-  throw Error('Inspect black frames or still intervals of 450 ms or longer in the decode logs')
+// The "one more revision?" shot pauses on a typing indicator. The cursor
+// blinks between the two holds. Flag every other pause, including a frozen cut.
+for (const { name, blackFrames, holds } of report.movies) {
+  assert.equal(blackFrames, 0, name + ' has black frames')
+  for (const [start, end] of holds) {
+    const typing = !staged && start >= 29.2 && end <= 30.61 && end > start && end - start <= 0.8
+    assert.ok(typing, name + ' has an unexpected still interval at ' + start + '–' + end)
+  }
 }

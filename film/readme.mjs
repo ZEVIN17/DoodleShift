@@ -1,11 +1,11 @@
 // A README can display a silent loop even when the browser downloads MP4s.
-// Sample each localized edit at the same timestamps and keep the five-second end card.
+// Sample each localized edit at the same timestamps and keep the full end card.
 import { strict as assert } from 'node:assert'
 import { execFileSync } from 'node:child_process'
 import { mkdir } from 'node:fs/promises'
 import sharp from 'sharp'
 import ffmpeg from '@ffmpeg-installer/ffmpeg'
-import { cuts } from './timing.mjs'
+import { cuts } from './masters.mjs'
 
 const width = 672,
   pageHeight = 378,

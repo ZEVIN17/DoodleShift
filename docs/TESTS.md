@@ -1,15 +1,23 @@
-# Release checks for 2.3
+# Film checks for 2.3.1
+
+[简体中文](TESTS.zh-CN.md) · [Bilingual films](../film/README.md) · [Playback report](../film/release-check.json)
+
+Both films run for 43 seconds at 30 fps, with 1,290 frames each. Playback checks sampled all 18 English cues, 17 Mandarin cues and both end cards, for 37 samples. The shot holds on the blinking cursor in the team chat between 0:29 and 0:31.
+
+Chrome and WebKit kept the playhead at 0:23 when switching languages while paused. Both played the captioned 1080p source edition and the 720p single-file edition offline.
+
+## Archived checks for 2.3.0
 
 [简体中文](TESTS.zh-CN.md) · [Download v2.3.0](https://github.com/ZEVIN17/DoodleShift/releases/download/v2.3.0/DoodleShift.zip) · [Release notes and SHA-256](https://github.com/ZEVIN17/DoodleShift/releases/tag/v2.3.0)
 
 - **Release download.** Both homepages link to the same ZIP. We downloaded it from the public link, checked the SHA-256 digest and extracted a single `DoodleShift.html`. Chrome 159 and Playwright WebKit 27.2 ran the studio offline, including the two captioned 720p films, the focus window, lunch draw, recasting, Codex pet export and developer kit.
 - **Live studio.** All 67 public files checked against the Pages build matched. A 30-second focus session ended with a portrait. Both 1080p films played with the correct captions. The two localized pages also exported a pet and opened the job shortcuts.
-- **Films.** The sun and wordmark stay visible across all 3,360 frames of the two [main films](../film/release-check.json). Their audio tracks match the previous cut.
+- **Films.** The sun and wordmark stay visible across all 3,360 frames of the two [main films](https://github.com/ZEVIN17/DoodleShift/blob/v2.3.0/film/release-check.json). Their audio tracks match the previous cut.
 - **Scope.** Phone layouts used simulated viewports. We did not test on physical phones.
 
 ## Archived checks for 2.2
 
-[简体中文](TESTS.zh-CN.md) · [Movies](../film/README.md) · [Decode and playback report](../film/release-check.json)
+[简体中文](TESTS.zh-CN.md) · [Movies](../film/README.md) · [Decode and playback report](https://github.com/ZEVIN17/DoodleShift/blob/v2.3.0/film/release-check.json)
 
 Local checks on 28 December 2026, on an Apple silicon Mac with Chrome 159, Playwright WebKit 27.2 and Node.js 25.2.1.
 
@@ -20,7 +28,7 @@ Local checks on 28 December 2026, on an Apple silicon Mac with Chrome 159, Playw
 | `npm run build && npx playwright test` | Chrome and WebKit each paused both editions at 23 seconds, switched languages and read the matching captions without losing the scene. |
 | `npm run check:jobs` | 640 combinations of window size, state, language and engine. No overflow beyond the two-pixel tolerance. |
 | `npm run check:portable -- --repo --webkit` | Both engines opened the root studio offline, played both 1080p masters with captions and checked the desk, recast, cart and terminal kit. |
-| [Playback report](../film/release-check.json) | 3,360 frames, 52 caption cues and 54 playback samples. No black frames, extended stills or dropped frames reported on this Mac. |
+| [Playback report](https://github.com/ZEVIN17/DoodleShift/blob/v2.3.0/film/release-check.json) | 3,360 frames, 52 caption cues and 54 playback samples. No black frames, extended stills or dropped frames reported on this Mac. |
 
 Phone sizes used emulated viewports. Physical phones, social media transcoding and the public deployment were outside these tests.
 

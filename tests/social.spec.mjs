@@ -241,19 +241,27 @@ test('each static landing page switches the bilingual main film without losing t
       await expect.poll(() => v.evaluate(el => el.readyState)).toBeGreaterThan(1)
       await expect.poll(() => v.evaluate(el => el.textTracks[0].cues?.length || 0)).toBeGreaterThan(0)
       expect(await v.evaluate(el => [el.videoWidth, el.videoHeight, Math.round(el.duration)])).toEqual([
-        1920, 1080, 56,
+        1920, 1080, 43,
       ])
       const lines = await v.evaluate(el => Array.from(el.textTracks[0].cues, c => c.text))
-      expect(lines.at(-1)).toContain('https://github.com/ZEVIN17/DoodleShift')
       if (pick === 'zh') {
-        const lunch = lines.indexOf('中午吃什么呢')
-        expect(lunch).toBeGreaterThan(0)
-        expect(lines.slice(lunch, lunch + 4)).toEqual([
-          '中午吃什么呢',
-          '我写了份菜单',
-          '我让它来钓',
-          '好，今天就吃这个',
+        expect(lines).toHaveLength(17)
+        expect(lines.slice(3, 7)).toEqual([
+          '这三样，',
+          '钓上来哪个我就吃哪个。',
+          '牛肉面？',
+          '行，听你的。',
         ])
+        expect(lines.at(-1)).toBe('你想让它干点啥？')
+      } else {
+        expect(lines).toHaveLength(18)
+        expect(lines.slice(4, 8)).toEqual([
+          "I'll write the menu. You go fishing.",
+          "Whatever you catch, I'll eat.",
+          'Beef noodles?',
+          'Deal.',
+        ])
+        expect(lines.at(-1)).toBe('What would you get yours to do?')
       }
       if (pick === lang) {
         await expect.poll(() => v.evaluate(el => el.currentTime)).toBeGreaterThan(0.28)
